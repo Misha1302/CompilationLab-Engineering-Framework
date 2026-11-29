@@ -41,9 +41,46 @@ def check_core(tables):
                 f"Missing or reassigned owner requirement {key}")
 
 
+def markdown_prose(text):
+    """Extract lines outside top-level Markdown code fences used in the manuals."""
+    fence = ""
+    lines = []
+    for line in text.splitlines():
+        match = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if match:
+            marker, rest = match.groups()
+            if not fence and (marker[0] == "~" or "`" not in rest):
+                fence = marker
+                continue
+            if fence and marker.startswith(fence) and not rest.strip():
+                fence = ""
+                continue
+        if not fence:
+            lines.append(line)
+    return "\n".join(lines)
+
+
+def heading_anchors(prose):
+    """GitHub section IDs for the repository's plain-text ATX headings."""
+    anchors = set()
+    for line in prose.splitlines():
+        heading = re.match(r"^ {0,3}#{1,6}[ \t]+(.*)$", line)
+        if not heading:
+            continue
+        title = re.sub(r"[ \t]+#+[ \t]*$", "", heading[1]).strip()
+        base = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+        anchor = base
+        number = 0
+        while anchor in anchors:
+            number += 1
+            anchor = f"{base}-{number}"
+        anchors.add(anchor)
+    return anchors
+
+
 def check_skill_links(name, path, body, required, method_paths):
     destinations = set()
-    for label, dest in INLINE_LINK.findall(body):
+    for label, dest in INLINE_LINK.findall(markdown_prose(body)):
         url = urlsplit(dest)
         target = None
         if url.path and not (url.scheme or url.netloc):
@@ -110,15 +147,20 @@ def check(root=ROOT, today=None):
             "Missing positive skill control")
     for c in cases:
         require(all(c.get(k) for k in ("prompt","oracle","disqualifier")), "Missing behavioral oracle")
+    anchors = {}
     for md in root.rglob("*.md"):
         if any(part.startswith(".") for part in md.relative_to(root).parts):
             continue
-        for _, dest in INLINE_LINK.findall(md.read_text()):
+        for _, dest in INLINE_LINK.findall(markdown_prose(md.read_text())):
             url = urlsplit(dest)
-            if url.scheme or not url.path:
+            if url.scheme or url.netloc:
                 continue
-            path = (md.parent/unquote(url.path)).resolve()
+            path = (md.parent / unquote(url.path)).resolve() if url.path else md.resolve()
             require(path.is_relative_to(root.resolve()) and path.exists(), f"{md.name}: broken link {dest}")
+            if url.fragment and path.suffix.lower() == ".md" and path.is_file():
+                if path not in anchors:
+                    anchors[path] = heading_anchors(markdown_prose(path.read_text()))
+                require(unquote(url.fragment) in anchors[path], f"{md.name}: missing section {dest}")
     trace(root/"examples/order",root/"examples/order/trace.json")
     return {k:len(v) for k,v in tables.items()}
 

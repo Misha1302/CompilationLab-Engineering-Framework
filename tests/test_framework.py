@@ -99,6 +99,30 @@ class FrameworkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate(data,date(2026,12,1))
 
+    def test_local_markdown_fragments(self):
+        from urllib.parse import quote
+        from check import check
+
+        framework = self.tmp / "framework"
+        shutil.copytree(ROOT, framework, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__"))
+        page = framework / "anchor-fixture.md"
+        phrase = "постоянные-настройки-проекта"
+        page.write_text(
+            "## Постоянные настройки проекта\n"
+            "~~~~text\n## Пример\n[пример](#фрагмент-в-примере)\n~~~\n## Скрыто\n~~~~\n"
+            "```md\n## Пример\n```\n"
+            "## Пример\n## Пример\n"
+            "[повтор](#пример-1)\n"
+        )
+        links = framework / "anchor-links.md"
+        links.write_text(f"[настройки](anchor-fixture.md#{quote(phrase)})\n")
+        check(framework)
+        for dest in ["#опечатка", "anchor-fixture.md#пример-2", "anchor-fixture.md#скрыто"]:
+            with self.subTest(dest=dest):
+                links.write_text(f"[переход]({dest})\n")
+                with self.assertRaisesRegex(ValueError, "anchor-links.md.*" + dest):
+                    check(framework)
+
     def test_skill_rejects_substituted_and_missing_method_links(self):
         from check import check
 
