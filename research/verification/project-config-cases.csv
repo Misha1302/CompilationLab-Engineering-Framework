@@ -1,0 +1,46 @@
+case,v1.0.0,v1.1.0
+standalone old format,PASS,PASS
+standalone needs profile,PASS,PASS
+standalone no implicit read,PASS,PASS
+version pin/file profiles/condition/select bug,FAIL,PASS
+select release,FAIL,PASS
+select incident,FAIL,PASS
+unrelated route,FAIL,PASS
+combine both origins,FAIL,PASS
+repeat exact qualifiers from CLI,FAIL,PASS
+allow omitted optional keys,FAIL,PASS
+missing profiles,FAIL,PASS
+missing framework_version,FAIL,PASS
+invalid framework_version 99.20.7,FAIL,PASS
+invalid framework_version 1,FAIL,PASS
+invalid profiles [],FAIL,PASS
+invalid profiles prototype,FAIL,PASS
+invalid profiles ['missing'],FAIL,PASS
+invalid profiles [{}],FAIL,PASS
+invalid flags None,FAIL,PASS
+invalid flags personal_data,FAIL,PASS
+invalid flags ['missing'],FAIL,PASS
+invalid flags [{}],FAIL,PASS
+invalid rules None,FAIL,PASS
+invalid rules {},FAIL,PASS
+invalid rules [None],FAIL,PASS
+"invalid rules [{'id': 'PROJ-BUG-17', 'playbooks': ['bug', 'incident'], 'text': 'Приложить квитанцию INC-417.'}, {'id': 'PROJ-BUG-17', 'playbooks': ['bug', 'incident'], 'text': 'Приложить квитанцию INC-417.'}]",FAIL,PASS
+invalid skip_required ['M11'],FAIL,PASS
+invalid must [],FAIL,PASS
+invalid rule id None,FAIL,PASS
+invalid rule playbooks None,FAIL,PASS
+invalid rule text None,FAIL,PASS
+invalid rule id M11,FAIL,PASS
+invalid rule id PROJ-,FAIL,PASS
+invalid rule id PROJ-lower,FAIL,PASS
+invalid rule playbooks [],FAIL,PASS
+invalid rule playbooks ['no-route'],FAIL,PASS
+invalid rule playbooks [{}],FAIL,PASS
+invalid rule text,FAIL,PASS
+invalid rule text {},FAIL,PASS
+invalid rule except_methods ['M11'],FAIL,PASS
+invalid source b'invalid',FAIL,PASS
+invalid source b'[]',FAIL,PASS
+invalid source b'null',FAIL,PASS
+invalid source b'\xff',FAIL,PASS
+missing file,FAIL,PASS
