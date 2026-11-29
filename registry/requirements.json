@@ -383,7 +383,9 @@
       "scripts/check.py",
       "tests/",
       "registry/skills.json",
-      "research/verification/registry-review.py"
+      "research/verification/registry-review.py",
+      "scripts/owner_coverage.py",
+      "tests/test_owner_coverage.py"
     ],
     "verification": "В чистой копии запустить проверку, затем воспроизвести отказ на намеренно разорванной ссылке или связи."
   },
@@ -467,7 +469,8 @@
       "README.md",
       "INSTALL.md",
       "ROADMAP.md",
-      "research/verification/release.md"
+      "research/verification/release.md",
+      "OWNER-COVERAGE.md"
     ],
     "verification": "Пересчитать 18 требуемых позиций в отчёте и пройти краткую инструкцию с чистого checkout."
   },
