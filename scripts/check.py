@@ -11,6 +11,9 @@ from route import FLAGS
 from trace import validate as trace
 
 
+INLINE_LINK = re.compile(r"\[([^\]\n]*)\]\(([^\s)]+)\)")
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -38,6 +41,20 @@ def check_core(tables):
                 f"Missing or reassigned owner requirement {key}")
 
 
+def check_skill_links(name, path, body, required, method_paths):
+    destinations = set()
+    for label, dest in INLINE_LINK.findall(body):
+        url = urlsplit(dest)
+        target = None
+        if url.path and not (url.scheme or url.netloc):
+            target = (path.parent / unquote(url.path)).resolve()
+            destinations.add(target)
+        if label in method_paths:
+            require(target == method_paths[label], f"{name}: {label} links to wrong method: {dest}")
+    for method in required:
+        require(method_paths[method] in destinations, f"{name}: missing link to {method}")
+
+
 def check(root=ROOT, today=None):
     today = today or date.today()
     tables = {}
@@ -52,8 +69,9 @@ def check(root=ROOT, today=None):
     dependencies(methods, methods)
     def refs(used, available, owner):
         require(set(used) <= set(available), f"Unknown references in {owner}: {set(used)-set(available)}")
+    method_paths = {m: confined(root, row["path"]) for m, row in methods.items()}
     for m, row in methods.items():
-        require(confined(root, row["path"]).is_file(), m+" missing document")
+        require(method_paths[m].is_file(), m+" missing document")
         refs(row["related_skills"], skills, m)
         refs(row["sources"], sources, m)
         require(row["origin"] in ORIGINS, m+" origin")
@@ -68,6 +86,7 @@ def check(root=ROOT, today=None):
         head = re.match(r"^---\nname: ([a-z0-9-]+)\ndescription: (.+)\n---\n", body)
         require(head and head[1] == k == path.parent.name and len(k) < 64 and path.name=="SKILL.md", k+" frontmatter")
         refs(row["methods"], methods, k)
+        check_skill_links(k, path, body, row["methods"], method_paths)
         refs([row["near_neighbor"]], skills, k)
     for k, row in tables["profiles"].items():
         parts = [set(row[s]) for s in ("must","should","optional","conditional")]
@@ -94,7 +113,7 @@ def check(root=ROOT, today=None):
     for md in root.rglob("*.md"):
         if any(part.startswith(".") for part in md.relative_to(root).parts):
             continue
-        for dest in re.findall(r"\[[^\]\n]*\]\(([^\s)]+)\)", md.read_text()):
+        for _, dest in INLINE_LINK.findall(md.read_text()):
             url = urlsplit(dest)
             if url.scheme or not url.path:
                 continue

@@ -99,6 +99,21 @@ class FrameworkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate(data,date(2026,12,1))
 
+    def test_skill_rejects_substituted_and_missing_method_links(self):
+        from check import check
+
+        framework = self.tmp / "framework"
+        shutil.copytree(ROOT, framework, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__"))
+        skill = framework / "skills/contract-review/SKILL.md"
+        original = skill.read_text()
+        link = "[M04](../../methodologies/M04.md)"
+        self.assertIn(link, original)
+        for replacement in ["[M04](../../methodologies/M05.md)", "M04"]:
+            with self.subTest(replacement=replacement):
+                skill.write_text(original.replace(link, replacement))
+                with self.assertRaisesRegex(ValueError, "contract-review.*M04"):
+                    check(framework)
+
     def test_public_catalog_minimum(self):
         from check import V1_CORE, check_core
         baseline = {name:{k:{} for k in keys} for name, keys in V1_CORE.items()}
