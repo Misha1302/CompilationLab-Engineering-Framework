@@ -12,6 +12,7 @@ python -m venv .venv
 python -m pip install -r requirements-check.txt
 python scripts/check.py
 python scripts/catalog.py --check
+python scripts/owner_coverage.py --check
 python -m unittest discover -s tests -v
 ```
 

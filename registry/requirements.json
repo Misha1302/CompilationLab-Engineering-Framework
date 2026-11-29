@@ -397,7 +397,10 @@
     "targets": [
       "examples/README.md",
       "INSTALL.md",
-      "registry/playbooks.json"
+      "registry/playbooks.json",
+      "templates/project.json",
+      "scripts/route.py",
+      "tests/test_project_route.py"
     ],
     "verification": "Проверить число примеров и пройти один на синтетических либо разрешённых локальных данных."
   },

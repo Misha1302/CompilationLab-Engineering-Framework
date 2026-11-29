@@ -6,6 +6,7 @@
 
 ```sh
 python scripts/catalog.py
+python scripts/owner_coverage.py
 python scripts/check.py
 python -m unittest discover -s tests -v
 ```
