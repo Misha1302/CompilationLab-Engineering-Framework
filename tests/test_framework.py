@@ -1,0 +1,111 @@
+import json
+from datetime import date
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+from library import dependencies, read
+from link_skills import install
+from route import route
+from trace import validate
+from waiver import evaluate
+
+
+class FrameworkTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.tmp = Path(temp.name)
+        self.project = self.tmp/"order"
+        shutil.copytree(ROOT/"examples/order", self.project)
+        self.doc = self.project/"trace.json"
+
+    def mutate_row(self, change):
+        rows = read(self.doc)
+        change(rows[0])
+        self.doc.write_text(json.dumps(rows))
+        with self.assertRaises(ValueError):
+            validate(self.project,self.doc)
+
+    def test_trace_accepts_executed_example(self):
+        self.assertEqual(validate(self.project,self.doc),1)
+
+    def test_trace_rejects_changed_claim(self):
+        self.mutate_row(lambda row:row.update(acceptance="Unrelated outcome"))
+
+    def test_trace_rejects_substituted_existing_symbol(self):
+        self.mutate_row(lambda row:row["test"].update(symbol="Confirmation.setUp"))
+
+    def test_trace_rejects_path_escape(self):
+        self.mutate_row(lambda row:row.update(spec="../external.md"))
+
+    def test_trace_rejects_stale_runner_and_source(self):
+        for name in ["run.py","store.py"]:
+            path=self.project/name
+            original=path.read_bytes()
+            path.write_bytes(original+b"\n")
+            with self.assertRaises(ValueError):
+                validate(self.project,self.doc)
+            path.write_bytes(original)
+
+    def test_detects_real_regression(self):
+        path=self.project/"store.py"
+        original=path.read_text()
+        effect='connection.execute("INSERT INTO notifications(order_id) VALUES(?)", (ident,))'
+        self.assertIn(effect,original)
+        path.write_text(original.replace(effect,"pass"))
+        result=subprocess.run([sys.executable,"-m","unittest","test_store.Confirmation.test_required_effect"],cwd=self.project,capture_output=True)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn(b"DatabaseError not raised",result.stderr)
+
+    def test_install_conflict_is_atomic(self):
+        base=self.project/".agents/skills"
+        base.mkdir(parents=True)
+        (base/"quality-orchestrator").mkdir()
+        with self.assertRaises(ValueError):
+            install(self.project,["contract-review","quality-orchestrator"],True)
+        self.assertFalse((base/"contract-review").exists())
+
+    def test_install_preview_and_repeat(self):
+        self.assertEqual(len(install(self.project,["contract-review"])),1)
+        self.assertFalse((self.project/".agents").exists())
+        install(self.project,["contract-review"],True)
+        self.assertEqual(install(self.project,["contract-review"],True),{})
+        self.assertTrue((self.project/".agents/skills/contract-review/SKILL.md").is_file())
+
+    def test_cycles_and_unknown_dependency(self):
+        for refs in [{"one":{"dependencies":["two"]}},{"one":{"dependencies":["one"]}}]:
+            with self.assertRaises(ValueError):
+                dependencies(refs,["one"])
+
+    def test_profile_overlay_and_conditional_rule(self):
+        route_one=route(ROOT,"feature",["prototype"],[])
+        route_two=route(ROOT,"feature",["prototype","high-security"],["personal_data"])
+        self.assertNotIn("M11",route_one["project_required"])
+        self.assertIn("M11",route_two["project_required"])
+        self.assertEqual(route_two["skill"],"engineering-orchestrator")
+
+    def test_expired_waiver(self):
+        data=read(ROOT/"templates/waiver.json")
+        with self.assertRaises(ValueError):
+            evaluate(data,date(2026,11,30))
+        data["status"]="approved"
+        self.assertEqual(evaluate(data,date(2026,11,30)),"VALID_RECORD")
+        with self.assertRaises(ValueError):
+            evaluate(data,date(2026,12,1))
+
+    def test_public_catalog_minimum(self):
+        from check import V1_CORE, check_core
+        baseline = {name:{k:{} for k in keys} for name, keys in V1_CORE.items()}
+        baseline["requirements"]={f"OWN-{n:03}":{"section":n,"origin":"OWNER_REQUIREMENT"} for n in range(1,43)}
+        check_core(baseline)
+        for family, key in [("profiles","mission-critical"),("playbooks","modernize"),("requirements","OWN-042")]:
+            data={k:dict(v) for k,v in baseline.items()}
+            del data[family][key]
+            with self.assertRaises(ValueError):
+                check_core(data)

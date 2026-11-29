@@ -1,0 +1,93 @@
+[
+  {
+    "id": "engineering-orchestrator",
+    "path": "skills/engineering-orchestrator/SKILL.md",
+    "methods": [
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M08",
+      "M18"
+    ],
+    "type": "orchestrator",
+    "near_neighbor": "release-orchestrator"
+  },
+  {
+    "id": "research-orchestrator",
+    "path": "skills/research-orchestrator/SKILL.md",
+    "methods": [
+      "M01",
+      "M18"
+    ],
+    "type": "orchestrator",
+    "near_neighbor": "product-orchestrator"
+  },
+  {
+    "id": "product-orchestrator",
+    "path": "skills/product-orchestrator/SKILL.md",
+    "methods": [
+      "M01",
+      "M02",
+      "M17"
+    ],
+    "type": "orchestrator",
+    "near_neighbor": "research-orchestrator"
+  },
+  {
+    "id": "quality-orchestrator",
+    "path": "skills/quality-orchestrator/SKILL.md",
+    "methods": [
+      "M06",
+      "M09",
+      "M12"
+    ],
+    "type": "orchestrator",
+    "near_neighbor": "release-orchestrator"
+  },
+  {
+    "id": "security-orchestrator",
+    "path": "skills/security-orchestrator/SKILL.md",
+    "methods": [
+      "M06",
+      "M10",
+      "M11"
+    ],
+    "type": "orchestrator",
+    "near_neighbor": "contract-review"
+  },
+  {
+    "id": "release-orchestrator",
+    "path": "skills/release-orchestrator/SKILL.md",
+    "methods": [
+      "M09",
+      "M12",
+      "M13",
+      "M15"
+    ],
+    "type": "orchestrator",
+    "near_neighbor": "quality-orchestrator"
+  },
+  {
+    "id": "contract-review",
+    "path": "skills/contract-review/SKILL.md",
+    "methods": [
+      "M04",
+      "M05",
+      "M06"
+    ],
+    "type": "specialist",
+    "near_neighbor": "quality-orchestrator"
+  },
+  {
+    "id": "interface-review",
+    "path": "skills/interface-review/SKILL.md",
+    "methods": [
+      "M02",
+      "M07",
+      "M09"
+    ],
+    "type": "specialist",
+    "near_neighbor": "quality-orchestrator"
+  }
+]

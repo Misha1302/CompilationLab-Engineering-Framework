@@ -1,0 +1,63 @@
+{
+  "scope": "independent CLI review in an isolated copy, including rebuilt catalog",
+  "checker_sha256": "8f0ac0896b6567b7808bd8d56fc11ac9d8fc4ccb3c0a9ae8a5bfe8627bb6f1c7",
+  "cases": [
+    {
+      "removed": null,
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "reason": ""
+    },
+    {
+      "removed": "mission-critical",
+      "exits": [
+        0,
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "reason": "ValueError: Missing public profiles IDs: ['mission-critical']"
+    },
+    {
+      "removed": "modernize",
+      "exits": [
+        0,
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "reason": "ValueError: Missing public playbooks IDs: ['modernize']"
+    },
+    {
+      "removed": "OWN-021",
+      "exits": [
+        0,
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "reason": "ValueError: Missing or reassigned owner requirement OWN-021"
+    }
+  ],
+  "status": "PASS"
+}

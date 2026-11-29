@@ -1,0 +1,475 @@
+[
+  {
+    "id": "M09",
+    "title": "Стратегия тестирования и качество проверок",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "testing",
+    "origin": "ENGINEERING_STANDARD",
+    "applicability": [
+      "service",
+      "native",
+      "web",
+      "data_pipeline"
+    ],
+    "risk_level": "high",
+    "dependencies": [
+      "M01",
+      "M03"
+    ],
+    "related_skills": [
+      "quality-orchestrator",
+      "contract-review",
+      "interface-review"
+    ],
+    "sources": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B22",
+      "B23",
+      "B35"
+    ],
+    "practices": [
+      "Unit testing",
+      "Integration testing",
+      "Contract testing",
+      "Component testing",
+      "System testing",
+      "End-to-end testing",
+      "Acceptance testing",
+      "Regression testing",
+      "Negative testing",
+      "Boundary value analysis",
+      "Equivalence partitioning",
+      "Edge case testing",
+      "Property-based testing",
+      "Mutation testing",
+      "Fuzz testing",
+      "Model-based testing",
+      "Differential testing",
+      "Invariant testing",
+      "Concurrency testing",
+      "Compatibility testing",
+      "Cross-platform testing",
+      "Network resilience testing",
+      "Security testing",
+      "Performance testing",
+      "Load testing",
+      "Stress testing",
+      "Spike testing",
+      "Soak testing",
+      "Chaos testing",
+      "Fault injection testing",
+      "Recovery testing",
+      "Data migration testing"
+    ],
+    "path": "methodologies/M09.md"
+  },
+  {
+    "id": "M10",
+    "title": "Жизненный цикл безопасной разработки и защитная верификация",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "security",
+    "origin": "ENGINEERING_STANDARD",
+    "applicability": [
+      "service",
+      "web",
+      "native",
+      "supply_chain"
+    ],
+    "risk_level": "critical",
+    "dependencies": [
+      "M02",
+      "M04",
+      "M09"
+    ],
+    "related_skills": [
+      "security-orchestrator",
+      "contract-review",
+      "quality-orchestrator"
+    ],
+    "sources": [
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B31",
+      "B36"
+    ],
+    "practices": [
+      "Secure software development lifecycle (SSDLC)",
+      "Security by design and by default",
+      "STRIDE threat modeling",
+      "Attack surface management",
+      "Defense in depth",
+      "Zero Trust",
+      "Least privilege and separation of duties",
+      "Trust boundaries and data-flow diagrams",
+      "Secrets and key lifecycle management",
+      "Cryptographic agility",
+      "Dependency and supply-chain review",
+      "Vulnerability management",
+      "Incident response and compliance mapping"
+    ],
+    "path": "methodologies/M10.md"
+  },
+  {
+    "id": "M11",
+    "title": "Приватность и подтверждение соответствия",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "privacy_compliance",
+    "origin": "ENGINEERING_STANDARD",
+    "applicability": [
+      "personal_data",
+      "analytics",
+      "regulated_service"
+    ],
+    "risk_level": "high",
+    "dependencies": [
+      "M02",
+      "M09",
+      "M10"
+    ],
+    "related_skills": [
+      "security-orchestrator",
+      "contract-review"
+    ],
+    "sources": [
+      "B13",
+      "B14",
+      "B21"
+    ],
+    "practices": [
+      "Privacy by design and by default",
+      "Data inventory and flow mapping",
+      "Data minimisation and storage limitation",
+      "Purpose limitation and consent lifecycle",
+      "Privacy impact assessment",
+      "Retention and deletion verification",
+      "Data subject request workflow",
+      "Compliance control evidence mapping"
+    ],
+    "path": "methodologies/M11.md"
+  },
+  {
+    "id": "M12",
+    "title": "Надёжность, устойчивость и восстановление",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "reliability",
+    "origin": "ENGINEERING_STANDARD",
+    "applicability": [
+      "stateful_service",
+      "distributed_system",
+      "business_continuity"
+    ],
+    "risk_level": "critical",
+    "dependencies": [
+      "M03",
+      "M09",
+      "M10"
+    ],
+    "related_skills": [
+      "quality-orchestrator",
+      "release-orchestrator"
+    ],
+    "sources": [
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B26",
+      "B31",
+      "B34"
+    ],
+    "practices": [
+      "Site Reliability Engineering",
+      "Resilience engineering",
+      "High availability",
+      "Fault tolerance",
+      "Graceful degradation",
+      "Self-healing",
+      "Disaster recovery",
+      "Business continuity planning",
+      "Verified backup and restore",
+      "Incident management",
+      "Blameless postmortem and root cause analysis",
+      "Capacity planning",
+      "Readiness, liveness and startup probes",
+      "Circuit breaker and bounded retries",
+      "Timeouts, bulkheads and rate limiting",
+      "Backpressure and graceful shutdown",
+      "SLI, SLO, SLA and error budgets",
+      "Recovery point and recovery time objectives"
+    ],
+    "path": "methodologies/M12.md"
+  },
+  {
+    "id": "M13",
+    "title": "Наблюдаемость, диагностика и оповещения",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "observability",
+    "origin": "ENGINEERING_STANDARD",
+    "applicability": [
+      "service",
+      "mobile",
+      "background_job"
+    ],
+    "risk_level": "high",
+    "dependencies": [
+      "M09",
+      "M10",
+      "M12"
+    ],
+    "related_skills": [
+      "quality-orchestrator",
+      "security-orchestrator"
+    ],
+    "sources": [
+      "B16",
+      "B19",
+      "B20",
+      "B21"
+    ],
+    "practices": [
+      "Structured logging",
+      "Metrics and distributed tracing",
+      "Crash reporting and breadcrumbs",
+      "Bounded offline diagnostic buffer",
+      "Alert deduplication and error-budget alerting",
+      "Log rotation and retention",
+      "Correlation IDs and incident reproduction",
+      "Telemetry privacy and secret exclusion"
+    ],
+    "path": "methodologies/M13.md"
+  },
+  {
+    "id": "M14",
+    "title": "Производительность и планирование мощности",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "performance",
+    "origin": "ENGINEERING_STANDARD",
+    "applicability": [
+      "service",
+      "client",
+      "database",
+      "network"
+    ],
+    "risk_level": "high",
+    "dependencies": [
+      "M09",
+      "M12",
+      "M13"
+    ],
+    "related_skills": [
+      "quality-orchestrator",
+      "engineering-orchestrator"
+    ],
+    "sources": [
+      "B17",
+      "B22",
+      "B23",
+      "B25"
+    ],
+    "practices": [
+      "Performance engineering and profiling",
+      "Workload modelling",
+      "CPU, memory, disk and network profiling",
+      "Database and query tuning",
+      "Latency distribution analysis",
+      "Scalability analysis and capacity planning",
+      "Benchmarking before and after",
+      "Resource and cost regression monitoring"
+    ],
+    "path": "methodologies/M14.md"
+  },
+  {
+    "id": "M15",
+    "title": "Сборка, поставка и управляемый выпуск",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "deployment",
+    "origin": "ENGINEERING_STANDARD",
+    "applicability": [
+      "service",
+      "client",
+      "database_migration",
+      "platform"
+    ],
+    "risk_level": "critical",
+    "dependencies": [
+      "M09",
+      "M10",
+      "M12",
+      "M13"
+    ],
+    "related_skills": [
+      "release-orchestrator",
+      "security-orchestrator",
+      "contract-review"
+    ],
+    "sources": [
+      "B12",
+      "B26",
+      "B27",
+      "B28",
+      "B29",
+      "B36"
+    ],
+    "practices": [
+      "Infrastructure as code",
+      "GitOps and configuration drift detection",
+      "DevSecOps",
+      "Platform engineering",
+      "Reproducible builds",
+      "Dependency pinning and software bill of materials",
+      "Artifact signing and provenance verification",
+      "Canary deployment",
+      "Blue-green deployment",
+      "Feature flags and staged rollout",
+      "Expand-contract migration and rollback",
+      "Compatibility matrix and release gates"
+    ],
+    "path": "methodologies/M15.md"
+  },
+  {
+    "id": "M16",
+    "title": "Сопровождение и эволюция работающей системы",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "maintenance",
+    "origin": "ENGINEERING_STANDARD",
+    "applicability": [
+      "production_service",
+      "long_lived_client",
+      "libraries"
+    ],
+    "risk_level": "high",
+    "dependencies": [
+      "M10",
+      "M12",
+      "M13",
+      "M15"
+    ],
+    "related_skills": [
+      "engineering-orchestrator",
+      "quality-orchestrator",
+      "release-orchestrator"
+    ],
+    "sources": [
+      "B06",
+      "B12",
+      "B30",
+      "B31",
+      "B36"
+    ],
+    "practices": [
+      "Operational ownership and on-call",
+      "Technical debt inventory",
+      "Dependency lifecycle and end-of-support tracking",
+      "Patch management",
+      "Compatibility and deprecation policy",
+      "Toil measurement and automation",
+      "Runbooks and operational drills",
+      "Post-incident learning and action verification"
+    ],
+    "path": "methodologies/M16.md"
+  },
+  {
+    "id": "M17",
+    "title": "Инженерная экономика и FinOps",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "cost",
+    "origin": "ENGINEERING_STANDARD",
+    "applicability": [
+      "cloud",
+      "self_hosted",
+      "ai_workload",
+      "capacity_plan"
+    ],
+    "risk_level": "medium",
+    "dependencies": [
+      "M12",
+      "M13",
+      "M14"
+    ],
+    "related_skills": [
+      "engineering-orchestrator",
+      "product-orchestrator"
+    ],
+    "sources": [
+      "B24",
+      "B25",
+      "B30"
+    ],
+    "practices": [
+      "FinOps and unit economics",
+      "Cost allocation and chargeback or showback",
+      "Total cost of ownership",
+      "Forecasting and sensitivity analysis",
+      "Budgeting and anomaly detection",
+      "Capacity rightsizing",
+      "Build versus buy evaluation",
+      "Cost-aware quality and operations"
+    ],
+    "path": "methodologies/M17.md"
+  },
+  {
+    "id": "M18",
+    "title": "Инженерия AI-систем и управляемая многоагентная работа",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "ai_engineering",
+    "origin": "ENGINEERING_STANDARD",
+    "applicability": [
+      "llm_feature",
+      "agent_workflow",
+      "research_pipeline"
+    ],
+    "risk_level": "high",
+    "dependencies": [
+      "M02",
+      "M09",
+      "M10",
+      "M11",
+      "M17"
+    ],
+    "related_skills": [
+      "engineering-orchestrator",
+      "research-orchestrator",
+      "security-orchestrator",
+      "quality-orchestrator",
+      "release-orchestrator"
+    ],
+    "sources": [
+      "B06",
+      "B13",
+      "B32",
+      "B33"
+    ],
+    "practices": [
+      "AI risk management",
+      "Evidence-based task routing",
+      "Progressive disclosure and context budgeting",
+      "Prompt and model versioning",
+      "Agent security and tool authorization",
+      "Handoff protocol",
+      "Independent verification of frozen results",
+      "Evaluation design and regression gates",
+      "Token, cost and latency budgets",
+      "Fallback, monitoring and rollback"
+    ],
+    "path": "methodologies/M18.md"
+  }
+]

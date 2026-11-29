@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "statement": {
+        "type": "string",
+        "minLength": 1
+      },
+      "verification": {
+        "type": "string",
+        "minLength": 1
+      },
+      "origin": {
+        "type": "string",
+        "minLength": 1
+      },
+      "section": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 42
+      },
+      "targets": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true,
+        "minItems": 1
+      }
+    },
+    "required": [
+      "id",
+      "statement",
+      "verification",
+      "origin",
+      "section",
+      "targets"
+    ],
+    "additionalProperties": true
+  },
+  "uniqueItems": true,
+  "minItems": 1
+}

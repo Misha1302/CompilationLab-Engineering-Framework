@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "claim": {
+        "type": "string",
+        "minLength": 1
+      },
+      "evidence_type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "limits": {
+        "type": "string",
+        "minLength": 1
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "accessed": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "claim",
+      "evidence_type",
+      "limits",
+      "url",
+      "accessed"
+    ],
+    "additionalProperties": true
+  },
+  "uniqueItems": true,
+  "minItems": 1
+}

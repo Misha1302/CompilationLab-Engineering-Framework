@@ -1,0 +1,1 @@
+{"rule":"test-real-device","scope":"isolated prototype review","risk":"hardware-specific layout remains unknown","compensation":"mark physical coverage NOT_RUN and withhold device release","owner_role":"prototype lead","approver_role":"risk owner","effective":"2026-11-01","expires":"2026-12-01","review_signal":"first physical device or scope change","status":"proposed"}

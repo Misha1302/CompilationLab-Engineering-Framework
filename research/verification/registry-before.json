@@ -1,0 +1,50 @@
+{
+  "status": "FAIL",
+  "observed_on": "2026-11-30",
+  "scope": "isolated working copy; pending report destinations contained synthetic text for link validation only",
+  "checker_sha256": "8fab026989df575cfebda86816481be5b52c03fb04220102398dbc110936cb95",
+  "commands": [
+    "python scripts/catalog.py",
+    "python scripts/catalog.py --check",
+    "python scripts/check.py"
+  ],
+  "runs": [
+    {
+      "removed": null,
+      "observed_counts": {
+        "profiles": 5,
+        "playbooks": 17
+      },
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "removed": "modernize",
+      "observed_counts": {
+        "profiles": 5,
+        "playbooks": 16
+      },
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "removed": "mission-critical",
+      "observed_counts": {
+        "profiles": 4,
+        "playbooks": 17
+      },
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "expected": "The registry checker rejects removal of an owner-required profile or playbook."
+}
