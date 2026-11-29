@@ -13,6 +13,8 @@ python scripts/route.py feature --profile standard-product --flag external_contr
 python scripts/route.py release --profile production-critical --profile high-security
 ```
 
+Для регулярной работы сохраните профиль и локальные правила в [проектном файле](templates/project.json). Команда `python scripts/route.py bug --project-config templates/project.json` покажет, какие правила применимы к данному исправлению. [Подключение своего репозитория](INSTALL.md#постоянные-настройки-проекта)
+
 **Пример запроса агенту:** «Клиент повторяет заказ после тайм-аута. Пройди маршрут bug, сохрани старые данные, покажи число заказов и уведомлений при повторе». Для этого сценария уже есть работающий [пример с SQLite](examples/README.md). Начать можно с одной команды:
 
 ```sh
