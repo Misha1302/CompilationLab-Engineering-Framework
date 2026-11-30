@@ -18,7 +18,11 @@ def file(root, ref):
 def symbol(root, locator):
     path = file(root, locator["path"])
     if path.suffix != ".py":
-        raise ValueError("Automatic symbol verification currently supports Python; supply a Python adapter or extend the resolver")
+        from declarations import verify_declaration
+        verify_declaration(path, locator)
+        return path
+    if "parameters" in locator:
+        raise ValueError("Python locators use qualified declaration names only")
     parent = ast.parse(path.read_text())
     for part in locator["symbol"].split("."):
         matches = [n for n in parent.body if isinstance(n, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == part]
@@ -43,7 +47,7 @@ def validate(root, doc):
                   symbol(root, row["implementation"]), symbol(root, row["test"])]
         if status == "PASS":
             receipt = read(file(root, row["evidence"]))
-            if receipt["status"] != "PASS" or receipt["exit_code"] != 0 or key not in receipt["requirements"]:
+            if receipt["status"] != "PASS" or type(receipt["exit_code"]) is not int or receipt["exit_code"] != 0 or key not in receipt["requirements"]:
                 raise ValueError(f"{key}: unsuccessful or unrelated receipt")
             canonical = json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
             if receipt.get("trace_digests", {}).get(key) != hashlib.sha256(canonical).hexdigest():

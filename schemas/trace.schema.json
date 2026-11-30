@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array", "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id","source","acceptance","spec","contract","priority","component","implementation","test","status"],
+    "properties": {
+      "id": {"$ref":"#/$defs/text"}, "source":{"$ref":"#/$defs/text"},
+      "acceptance":{"$ref":"#/$defs/text"}, "spec":{"$ref":"#/$defs/text"}, "contract":{"$ref":"#/$defs/text"},
+      "component":{"$ref":"#/$defs/text"}, "priority":{"$ref":"#/$defs/text"},
+      "implementation":{"$ref":"#/$defs/locator"}, "test":{"$ref":"#/$defs/locator"},
+      "evidence":{"$ref":"#/$defs/text"}, "reason":{"$ref":"#/$defs/text"},
+      "status":{"enum":["PASS","FAIL","NOT_RUN","BLOCKED","FLAKY","NOT_APPLICABLE","INSUFFICIENT_EVIDENCE"]}
+    },
+    "if":{"properties":{"status":{"const":"PASS"}}}, "then":{"required":["evidence"]}, "else":{"required":["reason"]}
+  },
+  "$defs":{
+    "text":{"type":"string","minLength":1},
+    "locator":{"type":"object","required":["path","symbol"],"additionalProperties":false,
+      "properties":{"path":{"$ref":"#/$defs/text"},"symbol":{"$ref":"#/$defs/text"},"parameters":{"type":"string"}}}
+  }
+}

@@ -9,7 +9,7 @@ git checkout v1.1.0
 git rev-parse HEAD
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements-check.txt
+python -m pip install -r requirements-check.txt -r requirements-trace.txt
 python scripts/check.py
 python scripts/catalog.py --check
 python scripts/owner_coverage.py --check
@@ -49,4 +49,4 @@ python scripts/route.py release --project-config ../my-project/.engineering/proj
 
 ## Проверка в CI потребителя
 
-Зафиксируйте версию фреймворка. Для Python-проекта передайте `scripts/trace.py` его собственный каталог и реестр с относительными путями. Локальный receipt producer обязан измерять фактически исполненные тесты, покрытые требования и хеши входов. Просмотрите [демонстрационный producer](examples/order/run.py). Для другого языка добавьте или подключите проверенный resolver символов. Пока его нет, проверка символа получает NOT_RUN. Утверждения о смысле контракта проверяет независимый рецензент. Локальная JSON-квитанция позволяет обнаружить рассинхронизацию, происхождение артефакта в недоверенной цепочке требует внешней аттестации.
+Зафиксируйте версию фреймворка. Передайте `scripts/trace.py` его собственный каталог и реестр с относительными путями. Локальный receipt producer обязан измерять фактически исполненные тесты, покрытые требования и хеши входов. Просмотрите [демонстрационный producer](examples/order/run.py). Для .cs, .rs, .dart, .js и .mjs установите зависимости из requirements-trace.txt. Пример локатора и границы поддержки приведены в [M03](methodologies/M03.md). Утверждения о смысле контракта проверяет независимый рецензент. Локальная JSON-квитанция позволяет обнаружить рассинхронизацию, происхождение артефакта в недоверенной цепочке требует внешней аттестации.
