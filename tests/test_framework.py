@@ -53,6 +53,19 @@ class FrameworkTests(unittest.TestCase):
                 validate(self.project,self.doc)
             path.write_bytes(original)
 
+    def test_receipt_requires_id_array_and_every_declared_input(self):
+        path = self.project / "receipt.json"
+        original = read(path)
+        for malformed in ("OTHER-ORD-001", {"ORD-001": True}, ["ORD-001", "ORD-001"]):
+            path.write_text(json.dumps(original | {"requirements": malformed}))
+            with self.assertRaises(ValueError):
+                validate(self.project, self.doc)
+        (self.project / "fixture.sql").write_text("SELECT 1")
+        original["inputs"]["fixture.sql"] = "0" * 64
+        path.write_text(json.dumps(original))
+        with self.assertRaisesRegex(ValueError, "stale"):
+            validate(self.project, self.doc)
+
     def test_detects_real_regression(self):
         path=self.project/"store.py"
         original=path.read_text()

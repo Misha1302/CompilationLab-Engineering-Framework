@@ -23,6 +23,14 @@ def read(path):
     return parse_json(path.read_bytes())
 
 
+def strings(items, label):
+    if not isinstance(items, list) or any(not isinstance(s, str) or not s.strip() for s in items):
+        raise ValueError(f"{label}: expected a list of nonempty strings")
+    if len(set(items)) != len(items):
+        raise ValueError(f"{label}: duplicate entry")
+    return set(items)
+
+
 def records(root, pattern):
     return [row for p in sorted((root / "registry").glob(pattern)) for row in read(p)]
 

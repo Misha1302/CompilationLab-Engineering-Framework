@@ -4,15 +4,7 @@ from hashlib import file_digest, sha256
 from pathlib import Path
 import sys
 
-from library import STATUSES, confined, parse_json, read
-
-
-def strings(items, label):
-    if not isinstance(items, list) or any(not isinstance(s, str) or not s.strip() for s in items):
-        raise ValueError(f"{label}: expected a list of nonempty strings")
-    if len(set(items)) != len(items):
-        raise ValueError(f"{label}: duplicate entry")
-    return set(items)
+from library import STATUSES, confined, parse_json, read, strings
 
 
 def digest(path):
@@ -49,9 +41,10 @@ def evaluate(plan, report, root, candidate):
                 reasons.append(f"{key}: {status}")
             continue
         receipt_path = confined(root, check["receipt"])
-        if digest(receipt_path) != check["sha256"]:
+        raw = receipt_path.read_bytes()
+        if sha256(raw).hexdigest() != check["sha256"]:
             raise ValueError(f"{key}: receipt digest mismatch")
-        receipt = read(receipt_path)
+        receipt = parse_json(raw)
         if (receipt["status"] != "PASS" or type(receipt["exit_code"]) is not int
                 or receipt["exit_code"] != 0 or key not in strings(receipt["requirements"], "requirements")
                 or receipt["inputs"][candidate] != candidate_hash):
