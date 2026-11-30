@@ -30,6 +30,16 @@ def declarations(node, scope=()):
             else:
                 yield from declarations(child, scope)
     elif kind in FUNCTIONS or kind == "variable_declarator":
+        if kind == "method_declaration" and node.child_by_field_name("body") is None:
+            return
+        if kind == "function_signature":
+            parent = node.parent
+            header = parent if parent.type == "method_signature" else node
+            body = header.next_named_sibling
+            while body is not None and body.is_extra:
+                body = body.next_named_sibling
+            if body is None or body.type != "function_body":
+                return
         if kind == "variable_declarator":
             node = node.child_by_field_name("value")
             if node is None or node.type not in {"arrow_function", "function_expression"}:

@@ -42,6 +42,12 @@ class PolyglotTrace(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "parse"):
             self.verify("rs", "fn read( {", "read")
 
+    def test_abstract_headers_are_not_implementations(self):
+        for suffix, source in (("cs", "interface A {int Read();}"),
+                               ("dart", "abstract class A {int Read();}")):
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, "Missing"):
+                self.verify(suffix, source, "A.Read")
+
     def test_javascript_execution_and_stale_receipt(self):
         import hashlib
         import json
