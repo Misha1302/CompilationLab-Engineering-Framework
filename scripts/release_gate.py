@@ -1,10 +1,10 @@
 """Compare CI receipts against a separately approved release plan and candidate."""
 import argparse
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 from pathlib import Path
 import sys
 
-from library import STATUSES, confined, read
+from library import STATUSES, confined, parse_json, read
 
 
 def strings(items, label):
@@ -59,14 +59,22 @@ def evaluate(plan, report, root, candidate):
     return reasons
 
 
+def load_plan(path, approved_digest):
+    raw = path.read_bytes()
+    if approved_digest is not None and sha256(raw).hexdigest() != approved_digest:
+        raise ValueError("Release plan differs from the independently approved digest")
+    return parse_json(raw)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("report", type=Path, help="receipt and candidate paths are relative to this file")
     parser.add_argument("--candidate", required=True)
+    parser.add_argument("--approved-plan-sha256", help="expected digest from the protected release policy")
     args = parser.parse_args()
     try:
-        reasons = evaluate(read(args.plan), read(args.report), args.report.resolve().parent, args.candidate)
+        reasons = evaluate(load_plan(args.plan, args.approved_plan_sha256), read(args.report), args.report.resolve().parent, args.candidate)
     except (OSError, TypeError, ValueError, KeyError, RuntimeError) as error:
         print(f"INVALID: {error}", file=sys.stderr)
         return 2

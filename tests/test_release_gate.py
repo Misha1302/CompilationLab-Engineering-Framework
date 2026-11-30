@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from library import STATUSES, read
-from release_gate import evaluate
+from release_gate import evaluate, load_plan
 
 
 class CandidateGate(unittest.TestCase):
@@ -32,6 +32,16 @@ class CandidateGate(unittest.TestCase):
         self.plan["optional"] = ["RESTORE"]
         self.report["open_blockers"].append("INC-1")
         self.assertEqual(self.review(), ["INC-1"])
+
+    def test_candidate_cannot_remove_a_criterion_under_the_approved_digest(self):
+        plan = self.root / "release-plan.json"
+        plan.write_text(json.dumps({"required":["ORD-001","PHYSICAL-RESTORE"]}))
+        approved = hashlib.sha256(plan.read_bytes()).hexdigest()
+        required = load_plan(plan, approved)
+        self.assertEqual(evaluate(required, self.report, self.root, "store.py"), ["PHYSICAL-RESTORE: NOT_RUN"])
+        plan.write_text(json.dumps(self.plan))
+        with self.assertRaisesRegex(ValueError, "approved digest"):
+            load_plan(plan, approved)
 
     def test_required_nonpassing_results_and_optional_reason(self):
         for status in sorted(STATUSES - {"PASS"}):
