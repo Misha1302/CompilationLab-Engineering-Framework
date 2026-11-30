@@ -142,7 +142,7 @@
       "Quality Requirements — требования к качеству",
       "Constraints and Assumptions — ограничения и допущения",
       "Acceptance Criteria — критерии приёмки",
-      "Requirements Traceability — двунаправленная трассируемость",
+      "Requirements Traceability — двунаправленная трассируемость и проверка деклараций по синтаксическому дереву",
       "Requirements Validation and Verification — валидация и верификация",
       "Requirements Change Control — управление изменением требований",
       "Requirements Drift Detection — обнаружение расхождений"

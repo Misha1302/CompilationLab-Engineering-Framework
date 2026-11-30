@@ -1,0 +1,11 @@
+{
+  "candidate_sha256": "d014edd7729391d924cf67bf85966a9e98b1c93af0290bde0cd1edf98ad50a77",
+  "open_blockers": [],
+  "checks": {
+    "ORD-001": {
+      "status": "PASS",
+      "receipt": "receipt.json",
+      "sha256": "b57c4cb5f2fcfbfb900dba4bbcb4a7185728008ea345acf3ec0c4dbddf6a40c3"
+    }
+  }
+}

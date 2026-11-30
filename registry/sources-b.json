@@ -322,5 +322,23 @@
     "claim": "Автоматические проверки практик безопасности OSS-проекта предоставляют сигналы риска.",
     "evidence_type": "project_documentation",
     "limits": "Балл проекта не является доказательством пригодности конкретного артефакта."
+  },
+  {
+    "id": "B37",
+    "url": "https://github.com/jepsen-io/jepsen",
+    "title": "Jepsen · Distributed systems verification",
+    "accessed": "2026-12-01",
+    "claim": "Записанную последовательность параллельных операций с контролируемыми отказами проверяет отдельный анализатор истории.",
+    "evidence_type": "project_documentation",
+    "limits": "Результат относится к выбранной модели, клиентскому наблюдению и исполненным расписаниям."
+  },
+  {
+    "id": "B38",
+    "url": "https://microsoft.github.io/code-with-engineering-playbook/automated-testing/",
+    "title": "Microsoft ISE · Automated Testing",
+    "accessed": "2026-12-01",
+    "claim": "Playbook разделяет виды испытаний и предлагает формы планирования, E2E и fault injection.",
+    "evidence_type": "engineering_playbook",
+    "limits": "Выбор конечного эффекта, среды и порогов остаётся задачей проекта."
   }
 ]

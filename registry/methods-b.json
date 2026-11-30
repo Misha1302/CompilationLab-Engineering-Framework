@@ -2,7 +2,7 @@
   {
     "id": "M09",
     "title": "Стратегия тестирования и качество проверок",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "active",
     "category": "testing",
     "origin": "ENGINEERING_STANDARD",
@@ -30,7 +30,9 @@
       "B05",
       "B22",
       "B23",
-      "B35"
+      "B35",
+      "B37",
+      "B38"
     ],
     "practices": [
       "Unit testing",
@@ -296,7 +298,7 @@
   {
     "id": "M15",
     "title": "Сборка, поставка и управляемый выпуск",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "active",
     "category": "deployment",
     "origin": "ENGINEERING_STANDARD",

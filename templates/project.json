@@ -1,5 +1,5 @@
 {
-  "framework_version": "1.1.0",
+  "framework_version": "1.2.0",
   "profiles": ["prototype"],
   "flags": ["external_contract"],
   "rules": [

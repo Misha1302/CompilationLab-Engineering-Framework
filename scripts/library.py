@@ -8,7 +8,7 @@ ORIGINS = {"OWNER_REQUIREMENT", "OWNER_PREFERENCE", "OWNER_HYPOTHESIS", "PROJECT
            "ENGINEERING_STANDARD", "AGENT_PROPOSAL", "OPEN_QUESTION"}
 
 
-def read(path):
+def parse_json(raw):
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -16,7 +16,19 @@ def read(path):
                 raise ValueError(f"Repeated JSON key {key}")
             result[key] = value
         return result
-    return json.loads(path.read_text(), object_pairs_hook=unique)
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def read(path):
+    return parse_json(path.read_bytes())
+
+
+def strings(items, label):
+    if not isinstance(items, list) or any(not isinstance(s, str) or not s.strip() for s in items):
+        raise ValueError(f"{label}: expected a list of nonempty strings")
+    if len(set(items)) != len(items):
+        raise ValueError(f"{label}: duplicate entry")
+    return set(items)
 
 
 def records(root, pattern):
