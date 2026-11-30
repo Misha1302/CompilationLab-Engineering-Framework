@@ -1,11 +1,11 @@
 # Установка и подключение проекта
 
-Для чтения документов достаточно Git или браузера. Для маршрутов, трассировки и учебной SQLite-программы нужен Python 3.11+. Полный валидатор использует дополнительные зависимости.
+Для чтения документов достаточно Git или браузера. Для маршрутов, трассировки и учебной SQLite-программы нужен Python 3.11+. Полный валидатор использует дополнительные зависимости. Для новой установки укажите проверенный полный SHA в FRAMEWORK_COMMIT. При переходе с 1.1.0 сравните обязательные маршруты, обновите framework_version до 1.2.0 и повторите проектные сценарии на новом checkout.
 
 ```sh
 git clone https://github.com/Misha1302/CompilationLab-Engineering-Framework.git
 cd CompilationLab-Engineering-Framework
-git checkout v1.1.0
+git checkout --detach "${FRAMEWORK_COMMIT:?set the approved full Git commit first}"
 git rev-parse HEAD
 python -m venv .venv
 . .venv/bin/activate
