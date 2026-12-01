@@ -557,5 +557,22 @@
       "methodologies/M18.md"
     ],
     "verification": "Установить независимую выборку и опубликовать область, где измерение доступно."
+  },
+  {
+    "id": "OWN-010-INV",
+    "section": 10,
+    "origin": "OWNER_REQUIREMENT",
+    "statement": "Явно определять применимые глобальные инварианты системы, проверять их автоматизированными тестами и выполнять дешёвые проверки при изменении состояния; исключать зависимость завершения временных переходов от памяти человека.",
+    "targets": [
+      "methodologies/global-invariants.md",
+      "methodologies/M04.md",
+      "methodologies/M06.md",
+      "methodologies/M09.md",
+      "methodologies/M15.md",
+      "scripts/invariant_coverage.py",
+      "tests/test_global_invariants.py",
+      "tests/test_invariant_coverage.py"
+    ],
+    "verification": "Сверить INV-ID с обязательными планами PR и выпуска; проверить запрет небезопасного допуска, восстановление после прерываний и красный оракул при удалении завершения. Пропущенная проверка не даёт PASS."
   }
 ]

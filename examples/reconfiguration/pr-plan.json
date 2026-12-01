@@ -1,0 +1,10 @@
+{
+  "required": [
+    "GlobalInvariantTests.test_normal_change",
+    "GlobalInvariantTests.test_restart_at_every_durable_boundary",
+    "GlobalInvariantTests.test_unavailable_dependency_alerts_without_unsafe_resume",
+    "GlobalInvariantTests.test_explicit_hold_survives_recovery",
+    "GlobalInvariantTests.test_drift_or_overlapping_request_cannot_admit",
+    "GlobalInvariantTests.test_oracle_kills_missing_finish_mutant"
+  ]
+}

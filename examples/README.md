@@ -20,6 +20,10 @@ python examples/order/run.py --receipt examples/order/receipt.json
 python scripts/trace.py examples/order examples/order/trace.json
 ```
 
+## Глобальные инварианты при перенастройке
+
+[Синтетический пример](reconfiguration/README.md) проверяет зависание промежуточного состояния, отказ, повторное восстановление и согласованность двух долговечных хранилищ. [Инвентарь](reconfiguration/invariants.json) связан с обязательными проверками двух планов. Запуск из корня: `python -m unittest discover -s tests -p 'test_global_invariants.py' -v` и `python scripts/invariant_coverage.py examples/reconfiguration/invariants.json examples/reconfiguration/pr-plan.json examples/reconfiguration/release-plan.json`.
+
 ### Проверка полноты программы выпуска
 
 Из корня выполните `python scripts/release_gate.py examples/order/release-plan.json examples/order/release-results.json --candidate store.py`. Пример использует учебный модуль как поставляемый файл, а уже полученную квитанцию как свидетельство. Для пакета укажите относительный путь к архиву или манифесту поставки. Сборка и квитанции лежат в каталоге отчёта. Отдельно утверждённый до запуска план содержит обязательные ID и при необходимости необязательные. Укажите все открытые блокеры в отчёте. Для каждого PASS нужна сохранённая квитанция от исполнившей проверки с ID критерия, успешным кодом, статусом и хешем испытанной поставки в `inputs`. Обёртку для внешнего инструмента пишет проект. Хеш файла квитанции берите при её сохранении.

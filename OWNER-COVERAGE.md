@@ -1,6 +1,6 @@
 # Покрытие требований владельца
 
-Разделов поручения — 42, дополнительных записей — 6. Среди дополнительных записей открытых вопросов — 1. Формулировки, адреса и способы проверки взяты из [реестра требований](registry/requirements.json).
+Разделов поручения — 42, дополнительных записей — 7. Среди дополнительных записей открытых вопросов — 1. Формулировки, адреса и способы проверки взяты из [реестра требований](registry/requirements.json).
 
 Чтобы обновить отчёт, выполните `python scripts/owner_coverage.py` из корня репозитория. Чтобы проверить существование адресатов и совпадение отчёта с реестром, выполните `python scripts/owner_coverage.py --check`.
 
@@ -57,6 +57,7 @@
 
 | Раздел и ID | Формулировка | Где смотреть | Как проверить |
 |---|---|---|---|
+| §10 · `OWN-010-INV` | Явно определять применимые глобальные инварианты системы, проверять их автоматизированными тестами и выполнять дешёвые проверки при изменении состояния; исключать зависимость завершения временных переходов от памяти человека. | [methodologies/global-invariants.md](methodologies/global-invariants.md)<br>[methodologies/M04.md](methodologies/M04.md)<br>[methodologies/M06.md](methodologies/M06.md)<br>[methodologies/M09.md](methodologies/M09.md)<br>[methodologies/M15.md](methodologies/M15.md)<br>[scripts/invariant_coverage.py](scripts/invariant_coverage.py)<br>[tests/test_global_invariants.py](tests/test_global_invariants.py)<br>[tests/test_invariant_coverage.py](tests/test_invariant_coverage.py) | Сверить INV-ID с обязательными планами PR и выпуска; проверить запрет небезопасного допуска, восстановление после прерываний и красный оракул при удалении завершения. Пропущенная проверка не даёт PASS. |
 | §17 · `OWN-017-SRC`<br>`PROJECT_SPECIFIC` | Конкретные сетевые профили проверяемого мессенджера и его численные границы задержки действуют для данного продукта. | [methodologies/M12.md](methodologies/M12.md)<br>[methodologies/M14.md](methodologies/M14.md)<br>[research/inventory.md](research/inventory.md) | У нового проекта определить собственный профиль и договориться о границе до измерений. |
 | §21 · `OWN-021-PREF`<br>`OWNER_PREFERENCE` | Для короткого расследования разумно начать с ограниченного окна событий и увеличивать его по наблюдаемому сигналу. | [methodologies/M13.md](methodologies/M13.md)<br>[methodologies/M11.md](methodologies/M11.md) | До сбора данных оценить длительность события и чувствительность полей. |
 | §25 · `OWN-025-HYP`<br>`OWNER_HYPOTHESIS` | Выборочный контекст и модель меньшей требуемой мощности могут уменьшить стоимость при сохранении результата; величина выигрыша неизвестна. | [methodologies/M17.md](methodologies/M17.md)<br>[methodologies/M18.md](methodologies/M18.md) | Сравнить парные задания, стоимость и качество, зафиксировав неопределённость. |
