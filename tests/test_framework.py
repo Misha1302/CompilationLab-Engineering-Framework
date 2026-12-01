@@ -99,6 +99,24 @@ class FrameworkTests(unittest.TestCase):
         self.assertEqual(linked.read_text(), (ROOT / "skills" / name / "SKILL.md").read_text())
         self.assertEqual(install(self.project, [name], True), {})
 
+    def test_native_skill_discovery_filesystem_check(self):
+        name = "presentation-authoring"
+        for client, folder in (("codex", ".agents"), ("claude", ".claude")):
+            with self.assertRaises(ValueError):
+                install(self.project, [name], client=client, check=True)
+            self.assertFalse((self.project / folder).exists())
+            install(self.project, [name], True, client=client)
+            self.assertEqual(install(self.project, [name], client=client, check=True), {})
+            self.assertEqual(
+                (self.project / folder / "skills" / name / "SKILL.md").resolve(),
+                ROOT / "skills" / name / "SKILL.md",
+            )
+            link = self.project / folder / "skills" / name
+            link.unlink()
+            link.mkdir()
+            with self.assertRaises(ValueError):
+                install(self.project, [name], client=client, check=True)
+
     def test_cycles_and_unknown_dependency(self):
         for refs in [{"one":{"dependencies":["two"]}},{"one":{"dependencies":["one"]}}]:
             with self.assertRaises(ValueError):
