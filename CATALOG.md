@@ -112,6 +112,7 @@ flowchart LR
 | [release-orchestrator](skills/release-orchestrator/SKILL.md) | orchestrator | M09, M12, M13, M15 |
 | [contract-review](skills/contract-review/SKILL.md) | specialist | M04, M05, M06 |
 | [interface-review](skills/interface-review/SKILL.md) | specialist | M02, M07, M09 |
+| [presentation-authoring](skills/presentation-authoring/SKILL.md) | specialist | M01, M04, M07, M09 |
 
 ## Профили
 

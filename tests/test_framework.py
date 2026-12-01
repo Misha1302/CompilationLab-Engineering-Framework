@@ -91,6 +91,14 @@ class FrameworkTests(unittest.TestCase):
         self.assertEqual(install(self.project,["contract-review"],True),{})
         self.assertTrue((self.project/".agents/skills/contract-review/SKILL.md").is_file())
 
+    def test_presentation_skill_install(self):
+        name = "presentation-authoring"
+        self.assertEqual(len(install(self.project, [name])), 1)
+        install(self.project, [name], True)
+        linked = self.project / ".agents/skills" / name / "SKILL.md"
+        self.assertEqual(linked.read_text(), (ROOT / "skills" / name / "SKILL.md").read_text())
+        self.assertEqual(install(self.project, [name], True), {})
+
     def test_cycles_and_unknown_dependency(self):
         for refs in [{"one":{"dependencies":["two"]}},{"one":{"dependencies":["one"]}}]:
             with self.assertRaises(ValueError):

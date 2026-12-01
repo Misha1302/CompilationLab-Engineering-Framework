@@ -14,7 +14,8 @@
     "dependencies": [],
     "related_skills": [
       "research-orchestrator",
-      "engineering-orchestrator"
+      "engineering-orchestrator",
+      "presentation-authoring"
     ],
     "sources": [
       "A01",
@@ -168,7 +169,8 @@
     "related_skills": [
       "engineering-orchestrator",
       "contract-review",
-      "quality-orchestrator"
+      "quality-orchestrator",
+      "presentation-authoring"
     ],
     "sources": [
       "A03",
@@ -328,7 +330,8 @@
     "related_skills": [
       "interface-review",
       "product-orchestrator",
-      "quality-orchestrator"
+      "quality-orchestrator",
+      "presentation-authoring"
     ],
     "sources": [
       "A05",
