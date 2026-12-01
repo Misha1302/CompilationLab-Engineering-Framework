@@ -105,6 +105,7 @@ def install(project, source=ROOT, profiles=None, flags=None, mode="apply"):
     agents = safe(project, "AGENTS.md")
     override = safe(project, "AGENTS.override.md")
     lock = {"repository": URL, "commit": commit, "framework_version": version}
+    policy_path = safe(project, ".engineering/auto-update.json")
     old_lock = existing(lock_path)
     if old_lock is not None and read(lock_path) != lock:
         raise ValueError("Existing lock differs; use the pinned checkout or review an explicit upgrade")
@@ -139,6 +140,15 @@ def install(project, source=ROOT, profiles=None, flags=None, mode="apply"):
     desired = {lock_path: old_lock if old_lock is not None else json_bytes(lock),
                config_path: current, ignore: ignore_data,
                agents: agent_file(existing(agents), block)}
+    # New installations follow main at the start of agent tasks. Existing installations
+    # without a policy remain pinned until explicitly migrated with update_project.py.
+    old_policy = existing(policy_path)
+    if old_policy is not None:
+        policy = read(policy_path)
+        if not isinstance(policy, dict) or set(policy) != {"enabled"} or type(policy["enabled"]) is not bool:
+            raise ValueError("Invalid auto-update policy")
+    elif old_lock is None:
+        desired[policy_path] = json_bytes({"enabled": True})
     if override.exists():
         desired[override] = agent_file(existing(override), block)
     changes = {path: (existing(path), data) for path, data in desired.items()
