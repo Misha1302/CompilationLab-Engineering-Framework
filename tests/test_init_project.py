@@ -9,6 +9,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import init_project as init
+import update_project as updater
 
 
 class OnboardingTests(unittest.TestCase):
@@ -27,6 +28,7 @@ class OnboardingTests(unittest.TestCase):
         init.git(self.source, "add", ".")
         init.git(self.source, "-c", "user.name=Fixture", "-c",
                  "user.email=fixture@example.invalid", "commit", "-m", "fixture")
+        init.git(self.source, "branch", "-M", "main")
         self.project = home / "project"
         self.project.mkdir()
         init.git(self.project, "init")
@@ -47,6 +49,8 @@ class OnboardingTests(unittest.TestCase):
         self.assertEqual(json.loads(self.config.read_text())["profiles"], ["standard-product"])
         self.assertIn(b"without requiring the user", self.agents.read_bytes())
         self.assertIn(b"presentation-authoring", self.agents.read_bytes())
+        self.assertIn(b"update_project.py", self.agents.read_bytes())
+        self.assertEqual(json.loads((self.checkout.parent / "auto-update.json").read_text()), {"enabled": True})
         self.assertEqual(self.run_install(mode="check")["files_to_write"], [])
         self.assertIn(".engineering/framework", init.git(self.project, "check-ignore", ".engineering/framework"))
         result = init.route(self.checkout, "bug", [], [], project_config=self.config)
@@ -123,6 +127,116 @@ class OnboardingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_install()
         self.assertEqual(list(other.iterdir()), [])
+
+    def commit_source(self):
+        init.git(self.source, "add", "-A")
+        init.git(self.source, "-c", "user.name=Fixture", "-c",
+                 "user.email=fixture@example.invalid", "commit", "-m", "update")
+        return init.sha(self.source)
+
+    def test_auto_update_preserves_links_local_rules_and_instructions(self):
+        self.agents.write_bytes(b"Local instructions\n")
+        override = self.project / "AGENTS.override.md"
+        override.write_bytes(b"Local override\n")
+        self.run_install(profiles=["standard-product", "high-security"])
+        old = init.sha(self.checkout)
+        data = json.loads(self.config.read_text())
+        data["rules"] = [{"id": "PROJ-KEEP", "playbooks": ["bug"], "text": "Preserve old records"}]
+        self.config.write_text(json.dumps(data))
+        config_before = self.config.read_bytes()
+        skill = Path("skills/presentation-authoring/SKILL.md")
+        for folder in (".agents/skills", ".claude/skills"):
+            base = self.project / folder
+            base.mkdir(parents=True)
+            (base / "presentation-authoring").symlink_to(self.checkout / skill.parent,
+                                                         target_is_directory=True)
+        (self.source / skill).write_text((self.source / skill).read_text() + "\nNew skill content.\n")
+        template = self.source / "templates/agent-bootstrap.md"
+        template.write_text(template.read_text().replace("Apply this automatically", "Apply this automatically and consistently"))
+        new = self.commit_source()
+        result = updater.update(self.project, remote=str(self.source))
+        self.assertEqual((result["status"], result["before"], result["commit"]), ("updated", old, new))
+        self.assertEqual(init.sha(self.checkout), new)
+        self.assertEqual(self.config.read_bytes(), config_before)
+        self.assertTrue(self.agents.read_bytes().endswith(b"Local instructions\n"))
+        self.assertTrue(override.read_bytes().endswith(b"Local override\n"))
+        for folder in (".agents/skills", ".claude/skills"):
+            self.assertIn("New skill content.", (self.project / folder / "presentation-authoring/SKILL.md").read_text())
+        self.assertEqual(updater.update(self.project, remote=str(self.source))["status"], "current")
+        self.assertEqual(init.install(self.project, self.checkout, mode="check")["files_to_write"], [])
+
+    def test_legacy_install_enable_and_disable(self):
+        template = self.source / "templates/agent-bootstrap.md"
+        latest = template.read_bytes()
+        template.write_bytes(latest.replace(b"update_project.py", b"legacy-updater"))
+        self.commit_source()
+        self.run_install()
+        (self.checkout.parent / "auto-update.json").unlink()
+        template.write_bytes(latest)
+        new = self.commit_source()
+        self.assertEqual(updater.update(self.project, remote=str(self.source))["status"], "disabled")
+        self.assertEqual(updater.update(self.project, "enable", str(self.source))["commit"], new)
+        self.assertTrue(updater.policy(self.project))
+        self.assertIn(b"update_project.py", self.agents.read_bytes())
+        self.assertEqual(updater.update(self.project, "disable")["status"], "disabled")
+        self.assertFalse(updater.policy(self.project))
+        self.assertEqual(updater.update(self.project, remote=str(self.source))["status"], "disabled")
+
+    def test_update_offline_and_incompatible_major_keep_pin(self):
+        self.run_install()
+        old = init.sha(self.checkout)
+        lock = self.checkout.parent / "lock.json"
+        before = lock.read_bytes()
+        self.assertEqual(updater.update(self.project, remote=str(self.project / "missing"))["status"], "offline")
+        version = self.source / "VERSION"
+        major = int(version.read_text().split(".")[0])
+        version.write_text(f"{major + 1}.0.0\n")
+        self.commit_source()
+        with self.assertRaisesRegex(ValueError, "Incompatible"):
+            updater.update(self.project, remote=str(self.source))
+        self.assertEqual(init.sha(self.checkout), old)
+        self.assertEqual(lock.read_bytes(), before)
+        self.assertFalse((self.checkout.parent / ".update-lock").exists())
+
+    def test_update_compatible_minor_migrates_config(self):
+        self.run_install()
+        version = self.source / "VERSION"
+        major, minor, _ = map(int, version.read_text().strip().split("."))
+        new_version = f"{major}.{minor + 1}.0"
+        version.write_text(new_version + "\n")
+        new = self.commit_source()
+        result = updater.update(self.project, remote=str(self.source))
+        self.assertEqual(result["commit"], new)
+        self.assertEqual(json.loads(self.config.read_text())["framework_version"], new_version)
+        self.assertEqual(json.loads(self.config.read_text())["profiles"], ["standard-product"])
+
+    def test_update_rollback_after_postcheck_failure(self):
+        self.run_install()
+        old = init.sha(self.checkout)
+        lock = self.checkout.parent / "lock.json"
+        before = {p: p.read_bytes() for p in (lock, self.config, self.agents)}
+        template = self.source / "templates/agent-bootstrap.md"
+        template.write_text(template.read_text().replace("Apply this automatically", "Apply this carefully"))
+        self.commit_source()
+        with patch.object(updater, "run_candidate_check", side_effect=ValueError("post-check failure")):
+            with self.assertRaisesRegex(ValueError, "post-check failure"):
+                updater.update(self.project, remote=str(self.source))
+        self.assertEqual(init.sha(self.checkout), old)
+        for path, data in before.items():
+            self.assertEqual(path.read_bytes(), data)
+        self.assertFalse((self.checkout.parent / ".update-lock").exists())
+
+    def test_update_rejects_dirty_checkout_and_modified_managed_block(self):
+        self.run_install()
+        old = init.sha(self.checkout)
+        (self.checkout / "VERSION").write_text("dirty")
+        with self.assertRaises(ValueError):
+            updater.update(self.project, remote=str(self.source))
+        init.git(self.checkout, "checkout", "--", "VERSION")
+        self.agents.write_bytes(self.agents.read_bytes().replace(b"Apply this automatically", b"Changed locally"))
+        with self.assertRaises(ValueError):
+            updater.update(self.project, remote=str(self.source))
+        self.assertEqual(init.sha(self.checkout), old)
 
     def test_write_failure_rolls_back(self):
         self.agents.write_bytes(b"Existing\n")
