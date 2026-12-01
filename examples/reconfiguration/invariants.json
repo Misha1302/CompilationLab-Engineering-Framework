@@ -1,0 +1,70 @@
+{
+  "scope": "Synthetic sequential single-writer reconfiguration; no production concurrency or external hardware",
+  "invariants": [
+    {
+      "id": "INV-ADMISSION",
+      "kind": "safety",
+      "owner": "synthetic controller owner",
+      "statement": "Admission implies ready, matching actual generation and resource value, and no operator hold.",
+      "boundary": "desired/actual SQLite stores and admission observation",
+      "checks": {
+        "pr": [
+          "GlobalInvariantTests.test_normal_change",
+          "GlobalInvariantTests.test_drift_or_overlapping_request_cannot_admit",
+          "GlobalInvariantTests.test_explicit_hold_survives_recovery"
+        ],
+        "release": []
+      }
+    },
+    {
+      "id": "INV-PENDING",
+      "kind": "transition",
+      "owner": "synthetic controller owner",
+      "statement": "A pending change denies admission; overlapping change is rejected.",
+      "boundary": "desired/actual SQLite stores and admission observation",
+      "checks": {
+        "pr": [
+          "GlobalInvariantTests.test_normal_change",
+          "GlobalInvariantTests.test_drift_or_overlapping_request_cannot_admit",
+          "GlobalInvariantTests.test_restart_at_every_durable_boundary"
+        ],
+        "release": []
+      }
+    },
+    {
+      "id": "INV-RESUME",
+      "kind": "liveness",
+      "owner": "synthetic controller owner",
+      "statement": "After successful application, verified reconfiguration resumes admission unless an explicit hold exists.",
+      "boundary": "desired/actual SQLite stores and admission observation",
+      "checks": {
+        "pr": [
+          "GlobalInvariantTests.test_normal_change",
+          "GlobalInvariantTests.test_restart_at_every_durable_boundary",
+          "GlobalInvariantTests.test_oracle_kills_missing_finish_mutant",
+          "GlobalInvariantTests.test_explicit_hold_survives_recovery"
+        ],
+        "release": []
+      },
+      "assumptions": "Single writer; an available dependency; reconcile invoked by the test harness; no deliberate hold for admission.",
+      "bound": "One successful reconcile invocation after restart; logical bound, not a measured wall-clock SLO."
+    },
+    {
+      "id": "INV-RECOVER",
+      "kind": "recovery",
+      "owner": "synthetic controller owner",
+      "statement": "After interruption the persisted operation can resume; unavailable dependency keeps admission closed and signals overdue state.",
+      "boundary": "desired/actual SQLite stores and admission observation",
+      "checks": {
+        "pr": [
+          "GlobalInvariantTests.test_restart_at_every_durable_boundary",
+          "GlobalInvariantTests.test_unavailable_dependency_alerts_without_unsafe_resume",
+          "GlobalInvariantTests.test_oracle_kills_missing_finish_mutant"
+        ],
+        "release": []
+      },
+      "assumptions": "Both SQLite stores survive; test harness invokes reconcile and reads alert predicate.",
+      "bound": "One successful reconcile after availability; pending alert at logical tick 10."
+    }
+  ]
+}

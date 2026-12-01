@@ -21,13 +21,15 @@ python scripts/route.py release --profile production-critical --profile high-sec
 python examples/order/run.py --receipt examples/order/receipt.json
 ```
 
+Для любой поставляемой системы и изменения состояния применяется [стандарт глобальных инвариантов и завершения переходов](methodologies/global-invariants.md). Он включает минимальный машиночитаемый инвентарь, проверку обязательных PR/release-критериев и исполняемый пример восстановления конфигурации.
+
 ## Содержание
 
 | Что нужно | Где искать |
 |---|---|
 | Выбрать метод, профиль, навык или playbook | [Единый каталог с картой зависимостей и источниками](CATALOG.md) |
 | Подобрать методы для инженерного тестирования продукта | [Соответствие 16 задач маршрутам, шаблонам и проверкам допуска](research/comparisons/product-quality.md) |
-| Понять происхождение требования | [Принципы владельца](foundations/owner-principles.md) и [карта всех 42 разделов и шести уточнений](OWNER-COVERAGE.md) |
+| Понять происхождение требования | [Принципы владельца](foundations/owner-principles.md) и [карта всех 42 разделов и семи дополнительных записей](OWNER-COVERAGE.md) |
 | Оценить применимость метода | [Проектирование и продукт](research/comparisons/design.md), [эксплуатация и качество](research/comparisons/operations.md), [расхождения с имеющимися материалами](research/inventory.md) |
 | Оформить решение в проекте | [Шаблоны и чек-лист передачи](templates/README.md), [шесть примеров подключения](examples/README.md) |
 | Подключить Codex или другой агент | [Установка](INSTALL.md), [правила агента](AGENTS.md), [реестр навыков](registry/skills.json) |
