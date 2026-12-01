@@ -47,6 +47,8 @@ class OnboardingTests(unittest.TestCase):
         self.assertEqual(json.loads(self.config.read_text())["profiles"], ["standard-product"])
         self.assertIn(b"without requiring the user", self.agents.read_bytes())
         self.assertIn(b"presentation-authoring", self.agents.read_bytes())
+        self.assertIn(b"update_project.py", self.agents.read_bytes())
+        self.assertEqual(json.loads((self.checkout.parent / "auto-update.json").read_text()), {"enabled": True})
         self.assertEqual(self.run_install(mode="check")["files_to_write"], [])
         self.assertIn(".engineering/framework", init.git(self.project, "check-ignore", ".engineering/framework"))
         result = init.route(self.checkout, "bug", [], [], project_config=self.config)
