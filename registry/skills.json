@@ -89,5 +89,17 @@
     ],
     "type": "specialist",
     "near_neighbor": "quality-orchestrator"
+  },
+  {
+    "id": "presentation-authoring",
+    "path": "skills/presentation-authoring/SKILL.md",
+    "methods": [
+      "M01",
+      "M04",
+      "M07",
+      "M09"
+    ],
+    "type": "specialist",
+    "near_neighbor": "interface-review"
   }
 ]

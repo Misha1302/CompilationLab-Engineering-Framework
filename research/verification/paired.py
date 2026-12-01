@@ -84,11 +84,14 @@ def budget(plan):
 
 def skills():
     runs = read(HERE / "matched-runs.json")
+    # Frozen scope of the historical eight-skill trial, not the current catalogue.
+    historical = {"engineering-orchestrator", "research-orchestrator", "product-orchestrator", "quality-orchestrator", "security-orchestrator", "release-orchestrator", "contract-review", "interface-review"}
     cases = defaultdict(set)
     for r in read(ROOT / "tests/skill-scenarios.json"):
-        cases[r["skill"]].add(r["case"])
+        if r["skill"] in historical:
+            cases[r["skill"]].add(r["case"])
     positive = read(ROOT / "tests/positive-controls.json")
-    require(set(positive) == set(cases) and set(runs) == {"core", "positive"}, "rubric sets differ")
+    require(set(positive) >= historical == set(cases) and set(runs) == {"core", "positive"}, "rubric sets differ")
     pairs, sums = {}, {arm: defaultdict(int) for arm in ARMS}
     durations = {arm: [] for arm in ARMS}
     for batch in runs:
