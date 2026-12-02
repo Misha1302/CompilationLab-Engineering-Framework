@@ -1,6 +1,6 @@
 # Покрытие требований владельца
 
-Разделов поручения — 42, дополнительных записей — 7. Среди дополнительных записей открытых вопросов — 1. Формулировки, адреса и способы проверки взяты из [реестра требований](registry/requirements.json).
+Разделов поручения — 42, дополнительных записей — 8. Среди дополнительных записей открытых вопросов — 1. Формулировки, адреса и способы проверки взяты из [реестра требований](registry/requirements.json).
 
 Чтобы обновить отчёт, выполните `python scripts/owner_coverage.py` из корня репозитория. Чтобы проверить существование адресатов и совпадение отчёта с реестром, выполните `python scripts/owner_coverage.py --check`.
 
@@ -63,6 +63,7 @@
 | §25 · `OWN-025-HYP`<br>`OWNER_HYPOTHESIS` | Выборочный контекст и модель меньшей требуемой мощности могут уменьшить стоимость при сохранении результата; величина выигрыша неизвестна. | [methodologies/M17.md](methodologies/M17.md)<br>[methodologies/M18.md](methodologies/M18.md) | Сравнить парные задания, стоимость и качество, зафиксировав неопределённость. |
 | §33 · `OWN-033-PROP`<br>`AGENT_PROPOSAL` | В дополнение к текстовому сравнению проверять хотя бы одну рекомендацию навыка исполнением на синтетическом артефакте с замороженным оракулом. | [research/verification/blind-case.py](research/verification/blind-case.py)<br>[methodologies/M18.md](methodologies/M18.md) | Оракул оценивает оба обезличенных ответа до раскрытия условий. |
 | §36 · `OWN-036-STD`<br>`ENGINEERING_STANDARD` | Для интерфейса с уже объявленной совместимостью применять значение major, minor и patch согласно версии спецификации Semantic Versioning. | [foundations/governance.md](foundations/governance.md)<br>[methodologies/M16.md](methodologies/M16.md) | Сверить пример несовместимого изменения с официальным текстом SemVer и заявленным public API. |
+| §37 · `OWN-037-DASHBOARD`<br>`OWNER_PREFERENCE` | По просьбе разработчика или при согласованной потребности предоставить необязательный внутренний мини-сайт контроля реализации функций, безопасности, UI/UX, дефектов, испытаний и готовности к выпуску на основе текущих доказательств. | [methodologies/M09.md](methodologies/M09.md)<br>[methodologies/M15.md](methodologies/M15.md)<br>[skills/engineering-orchestrator/SKILL.md](skills/engineering-orchestrator/SKILL.md)<br>[skills/quality-orchestrator/SKILL.md](skills/quality-orchestrator/SKILL.md)<br>[skills/release-orchestrator/SKILL.md](skills/release-orchestrator/SKILL.md)<br>[templates/README.md](templates/README.md)<br>[README.md](README.md) | Открыть панель и сверить значения с источниками, версией и областью. Контрпробы недоступного источника, незавершённой функции, устаревшего результата и блокирующего FAIL не дают ложного зелёного статуса; внутренние сведения доступны только разрешённым адресатам. Без запроса или потребности отдельный сайт не обязателен. |
 
 ## Открытые вопросы
 
