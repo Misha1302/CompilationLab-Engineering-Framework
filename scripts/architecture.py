@@ -51,7 +51,7 @@ def name(value):
 
 
 def text(value):
-    need(isinstance(value, str) and 0 < len(value.strip()) <= 500
+    need(isinstance(value, str) and 0 < len(value) <= 500 and value.strip()
          and not any(ord(ch) < 32 for ch in value), "Expected bounded nonempty text")
     return value
 
@@ -338,6 +338,7 @@ def html_report(report):
 
     body = "<h1>Architecture Health — scoped inventory</h1><p>" + e(report["limits"]) + "</p>"
     body += "<p>" + e(report.get("result")) + " · " + e(report["revision"]) + " · " + e(report["basis"]) + "</p>"
+    body += "<p>Scope: " + e(report["scope"]) + " · Environment: " + e(report["environment"]) + "</p>"
     body += "<p>Observed: " + e(report["observed_at"]) + " · " + e(report["freshness"]) + "</p>"
     body += "<h2>Resources</h2>" + table(["Kind", "Count", "Coverage"],
         [(k, v, report["coverage"][k]) for k, v in report["totals"].items()])
@@ -357,7 +358,8 @@ def html_report(report):
 def emit(report, output):
     data = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     if output:
-        output.write_text(data, encoding="utf-8")
+        with output.open("x", encoding="utf-8") as stream:
+            stream.write(data)
     else:
         print(data, end="")
 
@@ -405,8 +407,11 @@ def main(argv=None):
         outputs = [p.resolve() for p in (args.output, args.html) if p]
         need(not inputs.intersection(outputs) and len(outputs) == len(set(outputs)),
              "Output collides with input or another output")
+        need(not any(p.exists() or p.is_symlink() for p in (args.output, args.html) if p),
+             "Output already exists; choose a fresh report path")
         if args.html:
-            args.html.write_text(html_report(result), encoding="utf-8")
+            with args.html.open("x", encoding="utf-8") as stream:
+                stream.write(html_report(result))
         emit(result, args.output)
         return 1 if args.enforce and result["result"] == "HOLD" else 0
     except (OSError, ValueError, TypeError, AttributeError, OverflowError) as error:
