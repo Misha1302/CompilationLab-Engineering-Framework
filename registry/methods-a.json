@@ -331,7 +331,8 @@
       "interface-review",
       "product-orchestrator",
       "quality-orchestrator",
-      "presentation-authoring"
+      "presentation-authoring",
+      "engineering-orchestrator"
     ],
     "sources": [
       "A05",
@@ -358,7 +359,10 @@
       "Accessibility — доступность (A11y)",
       "Usability Testing — тестирование удобства",
       "Heuristic Evaluation — эвристическая оценка",
-      "Visual Regression Testing — визуальное регрессионное тестирование"
+      "Visual Regression Testing — визуальное регрессионное тестирование",
+      "State-Based UX — проектирование интерфейса по состояниям",
+      "Micro-UX — систематический анализ удобства экрана",
+      "UX Acceptance Criteria — проверка удобства до и после реализации"
     ],
     "path": "methodologies/M07.md"
   },
