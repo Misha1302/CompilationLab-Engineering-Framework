@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "work_id": "replace-with-task-id",
+  "stage": "G1",
+  "check": "semantics",
+  "plan_sha256": "",
+  "status": "NOT_RUN",
+  "mode": "INDEPENDENT",
+  "reviewer": {
+    "principal": "",
+    "session": ""
+  },
+  "context": "REVIEW",
+  "observation": "not executed",
+  "inputs": {},
+  "evidence": {}
+}

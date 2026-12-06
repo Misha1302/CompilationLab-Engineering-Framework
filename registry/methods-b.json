@@ -21,7 +21,8 @@
       "quality-orchestrator",
       "contract-review",
       "interface-review",
-      "presentation-authoring"
+      "presentation-authoring",
+      "authored-content"
     ],
     "sources": [
       "B01",
@@ -453,7 +454,8 @@
       "research-orchestrator",
       "security-orchestrator",
       "quality-orchestrator",
-      "release-orchestrator"
+      "release-orchestrator",
+      "authored-content"
     ],
     "sources": [
       "B06",

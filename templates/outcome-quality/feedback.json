@@ -1,0 +1,16 @@
+{
+  "id": "",
+  "artifact_sha256": "",
+  "location": "",
+  "type": "",
+  "severity": "",
+  "observation": "",
+  "cause_hypothesis": "",
+  "suggested_fix": "",
+  "scope": "",
+  "criterion": "",
+  "counterexample": "",
+  "source_kind": "",
+  "approved_preference": false,
+  "status": "OPEN"
+}

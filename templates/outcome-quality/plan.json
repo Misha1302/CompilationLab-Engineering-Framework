@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "work_id": "replace-with-task-id",
+  "level": "L2",
+  "genre": "presentation",
+  "authors": [
+    {
+      "principal": "replace-author-id",
+      "session": "replace-session-id"
+    }
+  ],
+  "stages": {
+    "G0": {
+      "artifacts": [
+        "outcome-contract.json"
+      ],
+      "checks": {
+        "outcome-contract": {
+          "mode": "SELF_REVIEW",
+          "criterion": "Целевая аудитория, наблюдаемая цель, критерии и допущения определены; автор не заменяет согласование доверенного плана."
+        }
+      }
+    },
+    "G1": {
+      "artifacts": [
+        "content.md",
+        "claims.json"
+      ],
+      "checks": {
+        "semantics": {
+          "mode": "INDEPENDENT",
+          "criterion": "Независимый разбор подтверждает, что тезисы следуют из предпосылок; проверен конкретный пример и смысловые пробелы."
+        },
+        "evidence": {
+          "mode": "INDEPENDENT",
+          "criterion": "Существенные claims, контраргументы, исходные источники и границы доказательства проверены до дизайна."
+        }
+      }
+    },
+    "G2": {
+      "artifacts": [
+        "storyboard.json",
+        "design-system.json",
+        "prototype.html",
+        "concept-review.md"
+      ],
+      "checks": {
+        "concept": {
+          "mode": "INDEPENDENT",
+          "criterion": "На одном содержании сравнены репрезентативные варианты; принята композиция, смысл и маршрут внимания; исключение обосновано."
+        }
+      }
+    },
+    "G3": {
+      "artifacts": [
+        "index.html",
+        "artifact-manifest.json"
+      ],
+      "checks": {
+        "implementation": {
+          "mode": "SELF_REVIEW",
+          "criterion": "Замороженный артефакт и список ресурсов соответствуют принятому содержанию и дизайну."
+        }
+      }
+    },
+    "G4": {
+      "artifacts": [
+        "technical-results.json",
+        "review-summary.md"
+      ],
+      "checks": {
+        "technical": {
+          "mode": "AUTOMATED",
+          "criterion": "Рендер всех слайдов, читаемость, навигация, зависимости и формат проверены в фактических условиях."
+        },
+        "cold-read": {
+          "mode": "INDEPENDENT",
+          "criterion": "Отдельный читатель без брифа/ответов объясняет продукт, клиента, механизм, альтернативу, доказательства и действие; evaluator сверяет с оракулом."
+        },
+        "claims": {
+          "mode": "INDEPENDENT",
+          "criterion": "Предметный reviewer сопоставил все значимые утверждения с исходными свидетельствами и границами применимости."
+        },
+        "visual": {
+          "mode": "INDEPENDENT",
+          "criterion": "Независимый просмотр всех репрезентативных/финальных слайдов: первый фокус, ритм, иерархия, единая тема, плотность и сценарий показа."
+        }
+      }
+    },
+    "G5": {
+      "artifacts": [
+        "release-decision.md"
+      ],
+      "checks": {
+        "acceptance": {
+          "mode": "OWNER",
+          "criterion": "Владелец принял конкретный результат с заявленными критериями и остаточными ограничениями."
+        },
+        "release-authorization": {
+          "mode": "OWNER",
+          "criterion": "Есть явное полномочие на конкретный канал, объём, версию и момент публикации; приватные материалы исключены."
+        }
+      }
+    },
+    "G6": {
+      "artifacts": [
+        "audience-results.json"
+      ],
+      "checks": {
+        "real-world-outcome": {
+          "mode": "AUDIENCE",
+          "criterion": "Представители целевой аудитории без подсказок выполнили заранее определённые задания в фактических условиях; указаны знаменатель, помощь и ограничения."
+        }
+      }
+    }
+  }
+}

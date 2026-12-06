@@ -1,0 +1,36 @@
+{
+  "work_id": "",
+  "genre": "",
+  "depth": "L2",
+  "audience": {
+    "role": "",
+    "prior_knowledge": "",
+    "context": "",
+    "channel": ""
+  },
+  "initial_state": "",
+  "desired_outcome": "",
+  "desired_action": "",
+  "alternatives": [],
+  "constraints": [],
+  "non_goals": [],
+  "assumptions": [],
+  "criteria": [
+    {
+      "id": "",
+      "question_or_task": "",
+      "expected_observation": "",
+      "conditions": "",
+      "severity": "critical",
+      "verifier_mode": "INDEPENDENT"
+    }
+  ],
+  "budget": {
+    "max_attempts": null,
+    "max_tokens": null,
+    "max_cost_micros": null,
+    "currency": null,
+    "max_wall_seconds": null
+  },
+  "stop_conditions": []
+}
