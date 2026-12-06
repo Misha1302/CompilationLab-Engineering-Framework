@@ -103,5 +103,20 @@
     ],
     "type": "specialist",
     "near_neighbor": "interface-review"
+  },
+  {
+    "id": "delivery-focus",
+    "path": "skills/delivery-focus/SKILL.md",
+    "methods": [
+      "M01",
+      "M02",
+      "M03",
+      "M05",
+      "M08",
+      "M17",
+      "M18"
+    ],
+    "type": "specialist",
+    "near_neighbor": "engineering-orchestrator"
   }
 ]

@@ -113,6 +113,7 @@ flowchart LR
 | [contract-review](skills/contract-review/SKILL.md) | specialist | M04, M05, M06 |
 | [interface-review](skills/interface-review/SKILL.md) | specialist | M02, M07, M09 |
 | [presentation-authoring](skills/presentation-authoring/SKILL.md) | specialist | M01, M04, M07, M09 |
+| [delivery-focus](skills/delivery-focus/SKILL.md) | specialist | M01, M02, M03, M05, M08, M17, M18 |
 
 ## Профили
 
