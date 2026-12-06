@@ -15,7 +15,8 @@
     "related_skills": [
       "research-orchestrator",
       "engineering-orchestrator",
-      "presentation-authoring"
+      "presentation-authoring",
+      "authored-content"
     ],
     "sources": [
       "A01",
@@ -65,7 +66,8 @@
     ],
     "related_skills": [
       "product-orchestrator",
-      "research-orchestrator"
+      "research-orchestrator",
+      "authored-content"
     ],
     "sources": [
       "A05",
@@ -170,7 +172,8 @@
       "engineering-orchestrator",
       "contract-review",
       "quality-orchestrator",
-      "presentation-authoring"
+      "presentation-authoring",
+      "authored-content"
     ],
     "sources": [
       "A03",

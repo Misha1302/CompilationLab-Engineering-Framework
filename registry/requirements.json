@@ -588,5 +588,23 @@
       "tests/skill-scenarios.json"
     ],
     "verification": "На синтетическом пользовательском пути вывести матрицу достижимых состояний и действий до реализации, сравнить вариант, проверить прототип и фактические переходы, ошибку, границу времени, роль, обновление, адаптивность и доступность по применимости; отдельно указать экспертные и реальные пользовательские свидетельства. Backend-only и малая правка не требуют полного аудита."
+  },
+  {
+    "id": "OWN-033-OUTCOME-QUALITY",
+    "section": 33,
+    "origin": "AGENT_PROPOSAL",
+    "statement": "Экспериментально сравнивать качество реальных артефактов и допускать сложную работу по наблюдаемым критериям, замороженным входам и независимым квитанциям; не подменять отсутствие проверки статусом готовности.",
+    "targets": [
+      "foundations/outcome-quality.md",
+      "scripts/quality_gate.py",
+      "tests/test_quality_gate.py",
+      "registry/playbooks.json",
+      "templates/outcome-quality",
+      "research/verification/outcome-quality-pilot.md",
+      "scripts/evaluate_artifacts.py",
+      "scripts/quality_step.py",
+      "tests/test_evaluate_artifacts.py"
+    ],
+    "verification": "Позитивный и отрицательные прогоны gate; защищённый digest, stale inputs, SELF_REVIEW и отсутствующий этап блокируют допуск; слепое сравнение реальных артефактов с baseline, эффект не установлен до прогона."
   }
 ]

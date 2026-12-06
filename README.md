@@ -91,3 +91,7 @@ python examples/order/run.py --receipt examples/order/receipt.json
 Исследования и методологии находятся в `research/` и `methodologies/`. Машиночитаемые правила находятся в `registry/` и `schemas/`. Инструменты в `scripts/`, тестовые задания в `tests/`, исполняемая CI-конфигурация в `.github/workflows/`. На решения агента влияет только выбранный маршрут и применимые ограничения проекта. Источники, полные регистры и соседние навыки можно открывать по мере необходимости.
 
 Исходные закрытые материалы и данные пользователей сюда не входят. Публичная лицензия владельцем не назначена.
+
+## Экспериментальный Outcome Quality
+
+[Протокол](foundations/outcome-quality.md) · [шаблоны и команды](templates/outcome-quality/README.md) · [план испытаний](research/verification/outcome-quality-pilot.md). Это opt-in кандидат: сохраняет прежнюю VERSION и совместимость обычных маршрутов. Выберите presentation, authored-content или outcome-quality либо включите experimental_outcome_quality в flags проекта. Защищённый координатор проверяет G0–G6; без него утилита остаётся диагностикой, а не принудительным контролем. Эффективность новой методологии пока не установлена.

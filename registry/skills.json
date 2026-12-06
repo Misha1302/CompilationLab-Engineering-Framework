@@ -103,5 +103,18 @@
     ],
     "type": "specialist",
     "near_neighbor": "interface-review"
+  },
+  {
+    "id": "authored-content",
+    "path": "skills/authored-content/SKILL.md",
+    "methods": [
+      "M01",
+      "M02",
+      "M04",
+      "M09",
+      "M18"
+    ],
+    "type": "specialist",
+    "near_neighbor": "presentation-authoring"
   }
 ]

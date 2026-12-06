@@ -5,7 +5,8 @@ from pathlib import Path
 import re
 from library import ROOT, dependencies, index, read, records
 
-FLAGS = {"personal_data", "external_contract", "external_users", "latency_target", "spend_limit"}
+FLAGS = {"personal_data", "external_contract", "external_users", "latency_target", "spend_limit", "experimental_outcome_quality"}
+EXPERIMENTAL_ROUTES = {"presentation", "authored-content", "outcome-quality"}
 
 
 def string_list(value, field, *, required=False):
@@ -72,6 +73,13 @@ def route(root, playbook, profiles, flags, *, project_config=None):
                 task_methods=topics, prerequisite_order=dependencies(catalog, topics),
                 project_required=sorted(required), deferred_context=sorted(required-set(topics)))
 
+    if playbook in EXPERIMENTAL_ROUTES or "experimental_outcome_quality" in flags:
+        result["outcome_quality"] = {
+            "status": "experimental", "protocol": "foundations/outcome-quality.md",
+            "gate": "scripts/quality_gate.py", "step": "scripts/quality_step.py", "templates": "templates/outcome-quality",
+            "pilot": "research/verification/outcome-quality-pilot.md",
+            "apply": "L2/L3; L0/L1 local acceptance; preserve existing risk obligations",
+        }
     if project_config is not None:
         result.update(framework_version=version, profiles=profiles, flags=flags,
                       project_rules=[rule for rule in rules if playbook in rule["playbooks"]])
