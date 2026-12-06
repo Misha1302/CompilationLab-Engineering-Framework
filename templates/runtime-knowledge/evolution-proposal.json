@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "replace-proposal",
+  "base_version": "",
+  "candidate_version": "",
+  "problem": "",
+  "change": "",
+  "falsifier": "",
+  "rollback": "",
+  "revisit_when": ""
+}

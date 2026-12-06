@@ -1,0 +1,13 @@
+{
+  "task_class": "visual-design",
+  "capabilities": [
+    "vision"
+  ],
+  "min_trials": 30,
+  "min_acceptance_lower": 0.7,
+  "max_critical_misses": 0,
+  "max_cost_per_accepted_micros": 0,
+  "currency": "RUB",
+  "max_reserved_cost_micros": 0,
+  "max_reserved_tokens": 0
+}

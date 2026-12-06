@@ -16,7 +16,9 @@
       "research-orchestrator",
       "engineering-orchestrator",
       "presentation-authoring",
-      "authored-content"
+      "authored-content",
+      "educational-authoring",
+      "competitive-programming-authoring"
     ],
     "sources": [
       "A01",
@@ -67,7 +69,9 @@
     "related_skills": [
       "product-orchestrator",
       "research-orchestrator",
-      "authored-content"
+      "authored-content",
+      "professional-design",
+      "educational-authoring"
     ],
     "sources": [
       "A05",
@@ -82,7 +86,9 @@
       "A30",
       "A44",
       "A46",
-      "A47"
+      "A47",
+      "B42",
+      "B43"
     ],
     "practices": [
       "Product Discovery — исследование продуктовой возможности",
@@ -131,7 +137,8 @@
     "related_skills": [
       "engineering-orchestrator",
       "product-orchestrator",
-      "quality-orchestrator"
+      "quality-orchestrator",
+      "competitive-programming-authoring"
     ],
     "sources": [
       "A03",
@@ -173,7 +180,9 @@
       "contract-review",
       "quality-orchestrator",
       "presentation-authoring",
-      "authored-content"
+      "authored-content",
+      "educational-authoring",
+      "competitive-programming-authoring"
     ],
     "sources": [
       "A03",
@@ -181,7 +190,10 @@
       "A15",
       "A16",
       "A22",
-      "A40"
+      "A40",
+      "B42",
+      "B44",
+      "B45"
     ],
     "practices": [
       "Specification-Driven Development — разработка от спецификации (SDD)",
@@ -335,7 +347,8 @@
       "product-orchestrator",
       "quality-orchestrator",
       "presentation-authoring",
-      "engineering-orchestrator"
+      "engineering-orchestrator",
+      "professional-design"
     ],
     "sources": [
       "A05",
@@ -345,7 +358,8 @@
       "A33",
       "A34",
       "A35",
-      "A36"
+      "A36",
+      "B41"
     ],
     "practices": [
       "User-Centred Design — пользовательский дизайн (UCD)",

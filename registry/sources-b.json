@@ -340,5 +340,77 @@
     "claim": "Playbook разделяет виды испытаний и предлагает формы планирования, E2E и fault injection.",
     "evidence_type": "engineering_playbook",
     "limits": "Выбор конечного эффекта, среды и порогов остаётся задачей проекта."
+  },
+  {
+    "id": "B39",
+    "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "title": "Anthropic · Effective harnesses for long-running agents",
+    "accessed": "2026-12-07",
+    "claim": "Сохранение прогресса и проверка среды между сеансами.",
+    "evidence_type": "provider_research",
+    "limits": "Опыт поставщика, не проверка CompilationLab."
+  },
+  {
+    "id": "B40",
+    "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "title": "Anthropic · Demystifying evals for AI agents",
+    "accessed": "2026-12-07",
+    "claim": "Калибровка grader по экспертам, отдельные рубрики и возможность UNKNOWN.",
+    "evidence_type": "provider_research",
+    "limits": "Не гарантирует независимость или эффективность конкретного проверяющего."
+  },
+  {
+    "id": "B41",
+    "url": "https://www.nngroup.com/articles/principles-visual-design/",
+    "title": "NN/G · Principles of Visual Design",
+    "accessed": "2026-12-07",
+    "claim": "Масштаб, визуальная иерархия, баланс, контраст и Gestalt.",
+    "evidence_type": "design_guidance",
+    "limits": "Практические принципы; эстетическое предпочтение и понимание проверяются в контексте."
+  },
+  {
+    "id": "B42",
+    "url": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+    "title": "CMU Eberly Center · Alignment",
+    "accessed": "2026-12-07",
+    "claim": "Согласование целей обучения, проверки и instructional strategies.",
+    "evidence_type": "teaching_guidance",
+    "limits": "Руководство по проектированию, не измеряет эффект нашего пособия."
+  },
+  {
+    "id": "B43",
+    "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+    "title": "IES WWC · Organizing Instruction and Study",
+    "accessed": "2026-12-07",
+    "claim": "Интервалы, чередование разобранных решений и самостоятельной практики, конкретное и абстрактное.",
+    "evidence_type": "evidence_based_practice_guide",
+    "limits": "Рекомендации и уровни свидетельств для указанных популяций; не переносить численный эффект."
+  },
+  {
+    "id": "B44",
+    "url": "https://icpc.io/problem-package-format/spec/legacy-icpc.html",
+    "title": "ICPC · Legacy ICPC Problem Package Format",
+    "accessed": "2026-12-07",
+    "claim": "Спецификация pass-fail пакета ICPC subset, форматы и метаданные.",
+    "evidence_type": "standard",
+    "limits": "Не является Polygon/IOI import specification; проверить целевой judge."
+  },
+  {
+    "id": "B45",
+    "url": "https://icpc.io/problem-package-format/spec/legacy.html",
+    "title": "Kattis · Legacy Problem Package Format",
+    "accessed": "2026-12-07",
+    "claim": "Различает pass-fail и scoring, группы данных и validators.",
+    "evidence_type": "standard",
+    "limits": "Совместимость других форматов и конкретного importer не установлена."
+  },
+  {
+    "id": "B46",
+    "url": "https://github.com/MikeMirzayanov/testlib",
+    "title": "testlib · validator, checker, generator library",
+    "accessed": "2026-12-07",
+    "claim": "Библиотека для инфраструктуры задач; версии генераторов и checker/validator.",
+    "evidence_type": "project_documentation",
+    "limits": "Поддержку версии и специфичных Polygon функций проверять в целевом окружении."
   }
 ]

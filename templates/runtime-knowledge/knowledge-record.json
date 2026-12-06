@@ -1,0 +1,22 @@
+{
+  "id": "replace-record",
+  "scope": "project",
+  "domain": "design",
+  "project": "replace-project",
+  "task": null,
+  "genre": "pitch",
+  "kind": "preference",
+  "polarity": "positive",
+  "topic": "composition",
+  "text": "",
+  "origin": "AGENT",
+  "source": "",
+  "evidence": {
+    "reference.png": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "valid_until": null,
+  "supersedes": null,
+  "roles": [
+    "designer"
+  ]
+}

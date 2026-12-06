@@ -1,0 +1,18 @@
+{
+  "format": "IOI",
+  "target_importer": "",
+  "format_version": "",
+  "tasks": [
+    {
+      "id": "A",
+      "skill": "",
+      "difficulty_hypothesis": "",
+      "optimal_complexity": "",
+      "partial_solutions": [],
+      "groups": [],
+      "defect_test_matrix": [],
+      "local_status": "NOT_RUN",
+      "import_status": "NOT_RUN"
+    }
+  ]
+}

@@ -95,3 +95,7 @@ python examples/order/run.py --receipt examples/order/receipt.json
 ## Экспериментальный Outcome Quality
 
 [Протокол](foundations/outcome-quality.md) · [шаблоны и команды](templates/outcome-quality/README.md) · [план испытаний](research/verification/outcome-quality-pilot.md). Это opt-in кандидат: сохраняет прежнюю VERSION и совместимость обычных маршрутов. Выберите presentation, authored-content или outcome-quality либо включите experimental_outcome_quality в flags проекта. Защищённый координатор проверяет G0–G6; без него утилита остаётся диагностикой, а не принудительным контролем. Эффективность новой методологии пока не установлена.
+
+## Экспериментальные Runtime и Knowledge
+
+[Протокол](foundations/runtime-knowledge.md) · [шаблоны и команды](templates/runtime-knowledge/README.md) · [локальный исполняемый пример](examples/runtime/README.md). Флаг experimental_runtime либо явный experimental route visual-design, education, contest-authoring, decision-review возвращает новые инструменты. Runtime сохраняет состояние и лимиты, Knowledge — утверждённые reference snapshots, Context — role-scoped пакеты, Decision/Evaluation/Evolution — доказательные решения и проверку предложений. Для production нужен внешний доверенный coordinator/OS isolation. Эффект на реальных модельных задачах пока не установлен; старые пины, VERSION и default mode не меняются.

@@ -22,7 +22,10 @@
       "contract-review",
       "interface-review",
       "presentation-authoring",
-      "authored-content"
+      "authored-content",
+      "professional-design",
+      "educational-authoring",
+      "competitive-programming-authoring"
     ],
     "sources": [
       "B01",
@@ -34,7 +37,12 @@
       "B23",
       "B35",
       "B37",
-      "B38"
+      "B38",
+      "B40",
+      "B43",
+      "B44",
+      "B45",
+      "B46"
     ],
     "practices": [
       "Unit testing",
@@ -455,13 +463,18 @@
       "security-orchestrator",
       "quality-orchestrator",
       "release-orchestrator",
-      "authored-content"
+      "authored-content",
+      "professional-design",
+      "educational-authoring",
+      "competitive-programming-authoring"
     ],
     "sources": [
       "B06",
       "B13",
       "B32",
-      "B33"
+      "B33",
+      "B39",
+      "B40"
     ],
     "practices": [
       "AI risk management",

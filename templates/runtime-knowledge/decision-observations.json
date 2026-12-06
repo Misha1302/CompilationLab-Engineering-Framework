@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "decision_id": "replace-decision",
+  "plan_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "options": {
+    "baseline": {
+      "critical-defects": {
+        "value": null,
+        "unit": "count",
+        "evidence": {},
+        "kind": "UNKNOWN",
+        "observation": "not measured"
+      },
+      "cost": {
+        "value": null,
+        "unit": "RUB",
+        "evidence": {},
+        "kind": "UNKNOWN",
+        "observation": "not measured"
+      }
+    },
+    "alternative": {
+      "critical-defects": {
+        "value": null,
+        "unit": "count",
+        "evidence": {},
+        "kind": "UNKNOWN",
+        "observation": "not measured"
+      },
+      "cost": {
+        "value": null,
+        "unit": "RUB",
+        "evidence": {},
+        "kind": "UNKNOWN",
+        "observation": "not measured"
+      }
+    }
+  }
+}

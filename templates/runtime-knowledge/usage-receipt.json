@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "work_id": "replace-task",
+  "step": "first",
+  "attempt": 1,
+  "tokens": 0,
+  "cost_micros": 0,
+  "currency": "RUB",
+  "source": ""
+}

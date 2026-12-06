@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "replace-decision",
+  "question": "",
+  "owner": "",
+  "reversibility": "MEDIUM",
+  "non_goals": [],
+  "assumptions": [],
+  "revisit_when": "",
+  "options": [
+    {
+      "id": "baseline",
+      "description": "",
+      "baseline": true,
+      "falsifier": "",
+      "rollback": ""
+    },
+    {
+      "id": "alternative",
+      "description": "",
+      "baseline": false,
+      "falsifier": "",
+      "rollback": ""
+    }
+  ],
+  "constraints": [
+    {
+      "id": "critical-defects",
+      "unit": "count",
+      "op": "<=",
+      "threshold": 0
+    }
+  ],
+  "objectives": [
+    {
+      "id": "cost",
+      "unit": "RUB",
+      "direction": "min"
+    }
+  ]
+}

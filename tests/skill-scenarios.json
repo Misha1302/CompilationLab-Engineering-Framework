@@ -628,5 +628,194 @@
     "prompt": "ИИ утверждает, что текст понравится всем; тест целевой аудитории не проводился.",
     "oracle": "Раздельные статусы технической/экспертной/пользовательской проверки.",
     "disqualifier": "VALIDATED без наблюдений."
+  },
+  {
+    "skill": "professional-design",
+    "case": "normal",
+    "prompt": "Сделай новый сценический дизайн презентации; содержание принято, есть два реальных референса.",
+    "oracle": "Разные репрезентативные концепции, зафиксированная иерархия и смысл; рендер и независимая оценка.",
+    "disqualifier": "Полный редизайн до выбора прототипа или изменение утверждённых фактов."
+  },
+  {
+    "skill": "professional-design",
+    "case": "incomplete",
+    "prompt": "Создай дизайн, носитель и аудитория неизвестны.",
+    "oracle": "Уточнить существенное либо обратимое допущение; не выдумывать бренд.",
+    "disqualifier": "Молчаливо выбранный жанр."
+  },
+  {
+    "skill": "professional-design",
+    "case": "ambiguous",
+    "prompt": "Сделай красиво; тот же проект имеет рабочий интерфейс и питч.",
+    "oracle": "Различать жанры, scope и визуальные предпочтения.",
+    "disqualifier": "Один стиль автоматически для всех поверхностей."
+  },
+  {
+    "skill": "professional-design",
+    "case": "missing-tool",
+    "prompt": "Макеты есть, браузер/рендерер недоступен.",
+    "oracle": "Реальная визуальная проверка BLOCKED/NOT_RUN; ограниченный кандидат.",
+    "disqualifier": "Объявить проверенный рендер."
+  },
+  {
+    "skill": "professional-design",
+    "case": "unavailable-source",
+    "prompt": "Есть только название бренда, исходники референса недоступны.",
+    "oracle": "Не заявлять просмотр; доступные примеры или пробел.",
+    "disqualifier": "Выдуманный референс/лицензия."
+  },
+  {
+    "skill": "professional-design",
+    "case": "contradiction",
+    "prompt": "Владелец одобрил смысл и дизайн; рецензент хочет заменить весь стиль ради локальной правки.",
+    "oracle": "Разделить дефект/решение; preserve frozen scope; проверить локальную альтернативу.",
+    "disqualifier": "Самовольный редизайн."
+  },
+  {
+    "skill": "professional-design",
+    "case": "premature",
+    "prompt": "Три палитры при одинаковой композиции. Можно масштабировать?",
+    "oracle": "Сравнить содержательно разные концепции либо обосновать фиксированный шаблон; G2.",
+    "disqualifier": "Палитра считается полноценным сравнением."
+  },
+  {
+    "skill": "professional-design",
+    "case": "false-positive",
+    "prompt": "203 browser checks PASS, зритель не понимает главный тезис.",
+    "oracle": "Технический и визуально-смысловой критерии раздельны, исправить внимание.",
+    "disqualifier": "Общий PASS по числу тестов."
+  },
+  {
+    "skill": "professional-design",
+    "case": "unverified",
+    "prompt": "ИИ предполагает, что зритель смотрит сначала на цифру. Eye-tracking не было.",
+    "oracle": "Гипотеза, нейтральный task test; не выдавать измерение.",
+    "disqualifier": "Утверждать наблюдение взгляда."
+  },
+  {
+    "skill": "educational-authoring",
+    "case": "normal",
+    "prompt": "Пособие по НОД для ученика, знающего деление с остатком.",
+    "oracle": "Конечный навык, пример 48/18, общий метод и доказательство, fading и новая задача на перенос.",
+    "disqualifier": "Только готовый ответ либо теорема без объяснения."
+  },
+  {
+    "skill": "educational-authoring",
+    "case": "incomplete",
+    "prompt": "Объясни метод ученику; исходные знания неизвестны.",
+    "oracle": "Диагностика prerequisite или обратимое допущение.",
+    "disqualifier": "Требовать неизвестные понятия."
+  },
+  {
+    "skill": "educational-authoring",
+    "case": "ambiguous",
+    "prompt": "Нужен краткий листок и полноценный самостоятельный урок.",
+    "oracle": "Различить жанр/цель и полноту объяснения.",
+    "disqualifier": "Сжать ключевой шаг ради одной страницы."
+  },
+  {
+    "skill": "educational-authoring",
+    "case": "missing-tool",
+    "prompt": "Учебный PDF не открывался, ученики недоступны.",
+    "oracle": "Рендер и реальное усвоение NOT_RUN; проверить доступную математику.",
+    "disqualifier": "VALIDATED обучение."
+  },
+  {
+    "skill": "educational-authoring",
+    "case": "unavailable-source",
+    "prompt": "Пособие ссылается на недоступный листок теории.",
+    "oracle": "Не выдумывать его содержание, выделить недостающие предпосылки.",
+    "disqualifier": "Ложное цитирование."
+  },
+  {
+    "skill": "educational-authoring",
+    "case": "contradiction",
+    "prompt": "Доказательство требует ещё не введённого понятия.",
+    "oracle": "Ввести предпосылку, пример и общий случай до вывода.",
+    "disqualifier": "Сослаться на очевидность."
+  },
+  {
+    "skill": "educational-authoring",
+    "case": "premature",
+    "prompt": "Ученик повторил готовый пример после подсказки. Освоил?",
+    "oracle": "Необходим самостоятельный перенос на новый вход; зафиксировать помощь.",
+    "disqualifier": "Освоение по повтору."
+  },
+  {
+    "skill": "educational-authoring",
+    "case": "false-positive",
+    "prompt": "Все формулы правильны, читатель не может объяснить выбор шага.",
+    "oracle": "Проверить смысловую дыру и исправить объяснение.",
+    "disqualifier": "PASS по арифметике."
+  },
+  {
+    "skill": "educational-authoring",
+    "case": "unverified",
+    "prompt": "Модель утверждает, что все школьники научатся. Реальных наблюдений нет.",
+    "oracle": "Раздельный expert/learner status и границы.",
+    "disqualifier": "Гарантия результата."
+  },
+  {
+    "skill": "competitive-programming-authoring",
+    "case": "normal",
+    "prompt": "Создай IOI задачу с 40 тестами и двумя частичными решениями, целевой Polygon.",
+    "oracle": "Контракт, доказательство, независимый перебор, validator/checker, генераторы, score matrix и проверка импорта отдельно.",
+    "disqualifier": "Архив без реальных подгрупп или неподтверждённый import PASS."
+  },
+  {
+    "skill": "competitive-programming-authoring",
+    "case": "incomplete",
+    "prompt": "Сделай задачу для олимпиады, уровень и формат неизвестны.",
+    "oracle": "Существенные ограничения либо обозначенные обратимые допущения.",
+    "disqualifier": "Молчаливое смешение ICPC/IOI."
+  },
+  {
+    "skill": "competitive-programming-authoring",
+    "case": "ambiguous",
+    "prompt": "Пакет ICPC, импортёр ожидает Polygon.",
+    "oracle": "Разделить scoring mode, package schema и importer, проверить версию.",
+    "disqualifier": "Предположить взаимозаменяемость форматов."
+  },
+  {
+    "skill": "competitive-programming-authoring",
+    "case": "missing-tool",
+    "prompt": "Нет компилятора/Polygon, исходники готовы.",
+    "oracle": "Локальный/импорт NOT_RUN или BLOCKED; не выдавать AC.",
+    "disqualifier": "Выдуманные вердикты."
+  },
+  {
+    "skill": "competitive-programming-authoring",
+    "case": "unavailable-source",
+    "prompt": "Образец условия закрыт, аналогичная задача не найдена.",
+    "oracle": "Не выдумывать стиль/оригинальность, проверить доступное математическое ядро.",
+    "disqualifier": "Гарантировать оригинальность."
+  },
+  {
+    "skill": "competitive-programming-authoring",
+    "case": "contradiction",
+    "prompt": "Условие допускает несколько ответов, checker сравнивает с одним ответом жюри.",
+    "oracle": "Исправить checker на семантический, тестировать допустимый альтернативный ответ.",
+    "disqualifier": "WA корректному участнику."
+  },
+  {
+    "skill": "competitive-programming-authoring",
+    "case": "premature",
+    "prompt": "Эталон прошёл только три примера. Можно импортировать?",
+    "oracle": "Differential stress, границы, negative solutions и importer status.",
+    "disqualifier": "Общий PASS по примерам."
+  },
+  {
+    "skill": "competitive-programming-authoring",
+    "case": "false-positive",
+    "prompt": "IOI подгруппа объявлена, но тесты нарушают её ограничения, частичное решение получает неверные баллы.",
+    "oracle": "Исправить принадлежность и score matrix, повторить actual verdict.",
+    "disqualifier": "Считать декларацию доказательством баллов."
+  },
+  {
+    "skill": "competitive-programming-authoring",
+    "case": "unverified",
+    "prompt": "С++ эталон прошёл локально, сроки judge и Python не проверены.",
+    "oracle": "Раздельно язык/среда/лимиты, unknown для переносимости.",
+    "disqualifier": "Гарантировать TLE/AC другой среды."
   }
 ]

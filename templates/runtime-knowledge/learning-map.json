@@ -1,0 +1,19 @@
+{
+  "learner": {
+    "prior_knowledge": [],
+    "constraints": []
+  },
+  "outcomes": [
+    {
+      "skill": "",
+      "prerequisites": [],
+      "worked_example": "",
+      "general_rule": "",
+      "misconceptions": [],
+      "practice_with_fading": "",
+      "transfer_task": "",
+      "private_oracle": "",
+      "assessment_status": "NOT_RUN"
+    }
+  ]
+}
