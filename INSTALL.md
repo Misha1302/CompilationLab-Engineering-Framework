@@ -145,3 +145,7 @@ python scripts/route.py release --project-config ../my-project/.engineering/proj
 ## Экспериментальный режим качества
 
 Для проекта на checkout с экспериментом добавьте experimental_outcome_quality в массив flags существующего .engineering/project.json, не меняя другие настройки. Используйте route.py presentation, route.py authored-content или обычный профильный маршрут. Версия сохраняется; старый checkout без новых маршрутов не поддерживает флаг. Удаление флага возвращает прежний маршрут. Доверенный координатор и approvals настраиваются отдельно; [инструкция и примеры](templates/outcome-quality/README.md). Не подключать эксперимент принудительно к существующим проектам.
+
+## Экспериментальный Runtime
+
+На checkout с экспериментом добавьте experimental_runtime в flags либо явно используйте новый domain route. Это opt-in к протоколу, не автоматический запуск сервисов. Создайте раздельные workspace и trusted control с защищёнными ACL; подтвердите адаптеры и caps. [Команды и локальный пример](templates/runtime-knowledge/README.md). Не хранить secrets, реальные пользовательские предпочтения или закрытый holdout в публичном checkout.

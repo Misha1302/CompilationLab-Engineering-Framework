@@ -606,5 +606,54 @@
       "tests/test_evaluate_artifacts.py"
     ],
     "verification": "Позитивный и отрицательные прогоны gate; защищённый digest, stale inputs, SELF_REVIEW и отсутствующий этап блокируют допуск; слепое сравнение реальных артефактов с baseline, эффект не установлен до прогона."
+  },
+  {
+    "id": "OWN-033-RUNTIME-KNOWLEDGE",
+    "section": 33,
+    "origin": "AGENT_PROPOSAL",
+    "statement": "Экспериментально исполнять задачи с замороженными manifest, state journal, scoped knowledge/context, проверяемыми gate, консервативным бюджетом и внешней границей доверия.",
+    "targets": [
+      "foundations/runtime-knowledge.md",
+      "scripts/runtime.py",
+      "scripts/runtime_planner.py",
+      "scripts/knowledge_store.py",
+      "scripts/context_engine.py",
+      "templates/runtime-knowledge",
+      "examples/runtime",
+      "tests/test_runtime.py",
+      "tests/test_knowledge_context.py"
+    ],
+    "verification": "Реальный локальный subprocess, restart, отсутствие повторного эффекта, отказ при изменённых файлах и отсутствии gate, изоляция пакета и явное утверждение знаний; независимый production adapter отдельно."
+  },
+  {
+    "id": "OWN-033-DECISION-EVOLUTION",
+    "section": 33,
+    "origin": "AGENT_PROPOSAL",
+    "statement": "Экспериментально сравнивать варианты по hard constraints и evidence, калибровать проверяющих и выбирать модели по holdout, менять методику только через независимое сравнение и решение владельца.",
+    "targets": [
+      "foundations/runtime-knowledge.md",
+      "scripts/decision_engine.py",
+      "scripts/evaluation_policy.py",
+      "scripts/evolution.py",
+      "tests/test_decision_engine.py",
+      "tests/test_evaluation_policy.py",
+      "tests/test_evolution.py"
+    ],
+    "verification": "Контроли неизвестного, несопоставимых данных, пропущенных критических дефектов и недоказанного улучшения; модели без измерений не квалифицируются."
+  },
+  {
+    "id": "OWN-012-SPECIALIZED-AUTHORING",
+    "section": 12,
+    "origin": "AGENT_PROPOSAL",
+    "statement": "Отдельно проверять профессиональный визуальный дизайн, обучение от навыка и корректность олимпиадных комплектов; жанр, доказательства и результат пользователя не заменяются механической проверкой.",
+    "targets": [
+      "skills/professional-design/SKILL.md",
+      "skills/educational-authoring/SKILL.md",
+      "skills/competitive-programming-authoring/SKILL.md",
+      "registry/playbooks.json",
+      "tests/skill-scenarios.json",
+      "templates/runtime-knowledge"
+    ],
+    "verification": "Девять сценариев каждого навыка, правильная маршрутизация, фактические артефакты и независимый reviewer в последующем пилоте; импорт/обучение отмечать отдельно."
   }
 ]

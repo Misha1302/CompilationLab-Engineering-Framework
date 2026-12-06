@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "work_id": "replace-task",
+  "level": "L1",
+  "currency": "RUB",
+  "budget": {
+    "tokens": 0,
+    "cost_micros": 0,
+    "wall_seconds": 60
+  },
+  "gate": null,
+  "adapters": {
+    "local": {
+      "argv": [
+        "/trusted/adapter"
+      ],
+      "executable_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "dependencies": {},
+      "environment": [],
+      "roles": [
+        "author"
+      ],
+      "kind": "local",
+      "limits_enforced": false
+    }
+  },
+  "steps": [
+    {
+      "id": "first",
+      "phase": "brief",
+      "role": "author",
+      "principal": "replace-author",
+      "session": "replace-session",
+      "adapter": "local",
+      "depends": [],
+      "inputs": [
+        {
+          "id": "task",
+          "category": "task",
+          "source": "initial",
+          "path": "task.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "artifact.txt"
+      ],
+      "context_bytes": 10000,
+      "max_output_bytes": 10000,
+      "max_attempts": 1,
+      "reserve": {
+        "tokens": 0,
+        "cost_micros": 0,
+        "wall_seconds": 30
+      },
+      "retryable": false
+    }
+  ]
+}

@@ -114,6 +114,9 @@ flowchart LR
 | [interface-review](skills/interface-review/SKILL.md) | specialist | M02, M07, M09 |
 | [presentation-authoring](skills/presentation-authoring/SKILL.md) | specialist | M01, M04, M07, M09 |
 | [authored-content](skills/authored-content/SKILL.md) | specialist | M01, M02, M04, M09, M18 |
+| [professional-design](skills/professional-design/SKILL.md) | specialist | M02, M07, M09, M18 |
+| [educational-authoring](skills/educational-authoring/SKILL.md) | specialist | M01, M02, M04, M09, M18 |
+| [competitive-programming-authoring](skills/competitive-programming-authoring/SKILL.md) | specialist | M01, M03, M04, M09, M18 |
 
 ## Профили
 
@@ -151,6 +154,10 @@ flowchart LR
 | `presentation` · Создание презентации (эксперимент) | Существенная новая презентация или изменение композиции/смысла | Сравнить концепции и допустить проверенный кандидат; без свидетельств оставить ограниченный статус | Контракт, claims, прототипы, HTML и раздельные квитанции |
 | `authored-content` · Авторский текст (эксперимент) | Существенное написание или редактура текста, рекламы, документации, пособия | Принять проверенный текст либо исправить конкретный смысловой дефект | Текст, источники, критерии, обратная связь и квитанции |
 | `outcome-quality` · Сложный артефакт (эксперимент) | L2/L3: дорогая переделка, неопределённая цель, творческая или критическая работа | Продолжить следующий допустимый этап или остановиться на проверяемом черновике | Замороженные артефакты, план, квитанции и решение |
+| `visual-design` · Профессиональный визуальный дизайн (эксперимент) | Новый визуальный язык, редизайн или существенная композиционная задача | Выбрать обоснованную визуальную концепцию либо вернуться к исследованию | Reference board, прототипы, дизайн-система, редактируемый источник и evidence |
+| `education` · Учебные материалы (эксперимент) | Урок, пособие, курс или конспект с целью научить | Принять понятный материал или исправить конкретную предпосылку/объяснение | Карта навыков, редактируемое пособие, практика и закрытая рубрика |
+| `contest-authoring` · Олимпиадные задачи и контесты (эксперимент) | Создание задачи, тура, тестового комплекта или judge package | Принять корректную задачу/тур либо уточнить сложность, тесты и контракт импорта | Условие, решения, доказательство, тесты, метаданные, verdict matrix и инструкция |
+| `decision-review` · Выбор существенного решения (эксперимент) | Необратимый или дорогой выбор стратегии, архитектуры, дизайна или метода | Выбрать подтверждённую альтернативу либо провести ограниченный эксперимент | Decision plan, наблюдения, frontier и решение владельца |
 
 ## Источники
 
@@ -243,6 +250,14 @@ flowchart LR
 | B36 | [OpenSSF · Scorecard](https://github.com/ossf/scorecard) · 2026-11-30 | Автоматические проверки практик безопасности OSS-проекта предоставляют сигналы риска. | Балл проекта не является доказательством пригодности конкретного артефакта. |
 | B37 | [Jepsen · Distributed systems verification](https://github.com/jepsen-io/jepsen) · 2026-12-01 | Записанную последовательность параллельных операций с контролируемыми отказами проверяет отдельный анализатор истории. | Результат относится к выбранной модели, клиентскому наблюдению и исполненным расписаниям. |
 | B38 | [Microsoft ISE · Automated Testing](https://microsoft.github.io/code-with-engineering-playbook/automated-testing/) · 2026-12-01 | Playbook разделяет виды испытаний и предлагает формы планирования, E2E и fault injection. | Выбор конечного эффекта, среды и порогов остаётся задачей проекта. |
+| B39 | [Anthropic · Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) · 2026-12-07 | Сохранение прогресса и проверка среды между сеансами. | Опыт поставщика, не проверка CompilationLab. |
+| B40 | [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · 2026-12-07 | Калибровка grader по экспертам, отдельные рубрики и возможность UNKNOWN. | Не гарантирует независимость или эффективность конкретного проверяющего. |
+| B41 | [NN/G · Principles of Visual Design](https://www.nngroup.com/articles/principles-visual-design/) · 2026-12-07 | Масштаб, визуальная иерархия, баланс, контраст и Gestalt. | Практические принципы; эстетическое предпочтение и понимание проверяются в контексте. |
+| B42 | [CMU Eberly Center · Alignment](https://www.cmu.edu/teaching/assessment/basics/alignment.html) · 2026-12-07 | Согласование целей обучения, проверки и instructional strategies. | Руководство по проектированию, не измеряет эффект нашего пособия. |
+| B43 | [IES WWC · Organizing Instruction and Study](https://ies.ed.gov/ncee/wwc/PracticeGuide/1) · 2026-12-07 | Интервалы, чередование разобранных решений и самостоятельной практики, конкретное и абстрактное. | Рекомендации и уровни свидетельств для указанных популяций; не переносить численный эффект. |
+| B44 | [ICPC · Legacy ICPC Problem Package Format](https://icpc.io/problem-package-format/spec/legacy-icpc.html) · 2026-12-07 | Спецификация pass-fail пакета ICPC subset, форматы и метаданные. | Не является Polygon/IOI import specification; проверить целевой judge. |
+| B45 | [Kattis · Legacy Problem Package Format](https://icpc.io/problem-package-format/spec/legacy.html) · 2026-12-07 | Различает pass-fail и scoring, группы данных и validators. | Совместимость других форматов и конкретного importer не установлена. |
+| B46 | [testlib · validator, checker, generator library](https://github.com/MikeMirzayanov/testlib) · 2026-12-07 | Библиотека для инфраструктуры задач; версии генераторов и checker/validator. | Поддержку версии и специфичных Polygon функций проверять в целевом окружении. |
 | C01 | [OpenAI · Build skills](https://learn.chatgpt.com/docs/build-skills) · 2026-11-30 | SKILL.md и выборочная загрузка инструкций, описание участвует в обнаружении. | Доступность каталога конкретного клиента проверять в локальной установке. |
 | C02 | [OpenAI · AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · 2026-11-30 | Инструкции репозитория и вложенная область позволяют настраивать контекст. | Глубина загрузки и конфигурация зависят от установленного клиента. |
 | C03 | [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) · 2026-11-30 | Версия меняется согласно влиянию изменения на объявленный публичный интерфейс. | Фреймворк отдельно определяет, какие текстовые обязательства входят в интерфейс. |

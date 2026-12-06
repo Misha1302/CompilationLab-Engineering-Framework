@@ -1,5 +1,9 @@
 # История изменений
 
+## Не выпущено · Runtime, Knowledge и Evolution (эксперимент, opt-in)
+
+Добавлены локальный coordinator с persistent journal/гейтами, role-scoped packets, приватная библиотека утверждённых reference snapshots, decision screening, reviewer calibration, measured model routing и evolution screening. Новые маршруты visual-design, education, contest-authoring, decision-review и три предметных навыка; новый флаг experimental_runtime, шаблоны и исполняемый локальный пример. VERSION/default mode не меняются, реальный A/B/C, защищённый provider runner и калибровка людей/моделей пока не выполнены.
+
 ## Не выпущено · Outcome Quality (эксперимент, opt-in)
 
 Добавлены этапы G0–G6, контракты результата, защищённая проверка хешей и происхождения квитанций, независимое ревью и неперекрываемые дефекты. Новые маршруты presentation, authored-content, outcome-quality; флаг experimental_outcome_quality, специалист authored-content, шаблоны, библиотека предпочтений и программа сравнительной проверки реальных артефактов. L0/L1 остаются лёгкими, существующий release_gate сохранён. VERSION/пины не меняются, выигрыш качества не доказан, прежние потребители не переводятся автоматически. Для активации по умолчанию потребуется отдельное решение и миграция.

@@ -116,5 +116,43 @@
     ],
     "type": "specialist",
     "near_neighbor": "presentation-authoring"
+  },
+  {
+    "id": "professional-design",
+    "path": "skills/professional-design/SKILL.md",
+    "methods": [
+      "M02",
+      "M07",
+      "M09",
+      "M18"
+    ],
+    "type": "specialist",
+    "near_neighbor": "interface-review"
+  },
+  {
+    "id": "educational-authoring",
+    "path": "skills/educational-authoring/SKILL.md",
+    "methods": [
+      "M01",
+      "M02",
+      "M04",
+      "M09",
+      "M18"
+    ],
+    "type": "specialist",
+    "near_neighbor": "authored-content"
+  },
+  {
+    "id": "competitive-programming-authoring",
+    "path": "skills/competitive-programming-authoring/SKILL.md",
+    "methods": [
+      "M01",
+      "M03",
+      "M04",
+      "M09",
+      "M18"
+    ],
+    "type": "specialist",
+    "near_neighbor": "educational-authoring"
   }
 ]
