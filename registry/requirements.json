@@ -606,5 +606,26 @@
       "tests/test_evaluate_artifacts.py"
     ],
     "verification": "Позитивный и отрицательные прогоны gate; защищённый digest, stale inputs, SELF_REVIEW и отсутствующий этап блокируют допуск; слепое сравнение реальных артефактов с baseline, эффект не установлен до прогона."
+  },
+  {
+    "id": "OWN-009-SOFTWARE-DESIGN",
+    "section": 9,
+    "origin": "OWNER_REQUIREMENT",
+    "statement": "Упрощать реализацию, повышать качество абстракций и расширяемость. Отделять общие гарантии от решений приложения. Временные обходы вводить только по явной просьбе пользователя.",
+    "targets": [
+      "foundations/software-design.md",
+      "methodologies/M05.md",
+      "methodologies/M08.md",
+      "methodologies/M09.md",
+      "methodologies/M16.md",
+      "templates/agent-bootstrap.md",
+      "skills/engineering-orchestrator/SKILL.md",
+      "skills/quality-orchestrator/SKILL.md",
+      "registry/playbooks.json",
+      "tests/test_software_design.py",
+      "tests/test_init_project.py",
+      "tests/skill-scenarios.json"
+    ],
+    "verification": "Сменить лимит S1 без изменения Quantity, проверить нулевой остаток, отказ и ошибочный ввод. Сравнить исправление причины и явно запрошенный обход. Проверить маршруты и установленный блок инструкций."
   }
 ]

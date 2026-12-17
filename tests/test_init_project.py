@@ -19,7 +19,7 @@ class OnboardingTests(unittest.TestCase):
         home = Path(self.temp.name)
         self.source = home / "source"
         self.source.mkdir()
-        for name in ("registry", "templates", "scripts", "methodologies", "skills"):
+        for name in ("registry", "templates", "scripts", "methodologies", "skills", "foundations"):
             shutil.copytree(ROOT / name, self.source / name,
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         for name in ("VERSION", ".gitignore"):
@@ -49,6 +49,8 @@ class OnboardingTests(unittest.TestCase):
         self.assertEqual(json.loads(self.config.read_text())["profiles"], ["standard-product"])
         self.assertIn(b"without requiring the user", self.agents.read_bytes())
         self.assertIn(b"presentation-authoring", self.agents.read_bytes())
+        self.assertIn(b"foundations/software-design.md", self.agents.read_bytes())
+        self.assertTrue((self.checkout / "foundations/software-design.md").is_file())
         self.assertIn(b"update_project.py", self.agents.read_bytes())
         self.assertEqual(json.loads((self.checkout.parent / "auto-update.json").read_text()), {"enabled": True})
         self.assertEqual(self.run_install(mode="check")["files_to_write"], [])
