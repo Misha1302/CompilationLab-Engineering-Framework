@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -38,6 +39,81 @@ class OnboardingTests(unittest.TestCase):
 
     def run_install(self, **kw):
         return init.install(self.project, self.source, **kw)
+
+    def test_native_install_check_repair_and_local_edits(self):
+        old = b"# Local instructions\r\n"
+        (self.project / "CLAUDE.md").write_bytes(old)
+        plan = self.run_install(clients=["all"], mode="dry-run")
+        self.assertFalse((self.project / ".agents").exists())
+        self.assertEqual(len(plan["skills"]), 10)
+        self.run_install(clients=["all"])
+        self.assertTrue((self.project / "CLAUDE.md").read_bytes().endswith(old))
+        self.assertIn("@AGENTS.md", (self.project / "GEMINI.md").read_text())
+        self.assertEqual(self.run_install(mode="check")["files_to_write"], [])
+        for folder in (".agents", ".claude"):
+            files = list((self.project / folder / "skills").glob("*/SKILL.md"))
+            self.assertEqual(len(files), 10)
+            self.assertFalse(any(f.is_symlink() for f in files))
+        skill = self.project / ".agents/skills/contract-review/SKILL.md"
+        skill.unlink()
+        with self.assertRaises(ValueError):
+            self.run_install(mode="check")
+        self.run_install()
+        skill.write_text("local")
+        for mode in ("check", "apply"):
+            with self.assertRaises(ValueError):
+                self.run_install(mode=mode)
+        self.assertEqual(skill.read_text(), "local")
+
+    def test_shared_clients_and_conflict_before_writes(self):
+        conflict = self.project / ".agents/skills/security-orchestrator"
+        conflict.mkdir(parents=True)
+        (conflict / "SKILL.md").write_text("private")
+        with self.assertRaises(ValueError):
+            self.run_install(clients=["codex", "opencode"])
+        self.assertFalse(self.agents.exists())
+        self.assertFalse(self.checkout.parent.exists())
+
+    def test_native_write_failure_restores_instructions_and_directories(self):
+        self.agents.write_bytes(b"keep")
+        original = init.replace
+
+        def fail_on_skill(path, data):
+            if path.name == "SKILL.md":
+                raise OSError("no space")
+            original(path, data)
+
+        with patch.object(init, "replace", side_effect=fail_on_skill):
+            with self.assertRaises(OSError):
+                self.run_install(clients=["all"])
+        self.assertEqual(self.agents.read_bytes(), b"keep")
+        for name in (".agents", ".claude", "CLAUDE.md", "GEMINI.md", ".engineering"):
+            self.assertFalse((self.project / name).exists())
+
+    def test_one_directory_for_shared_clients_and_valid_links(self):
+        self.run_install(clients=["opencode"])
+        self.run_install(clients=["codex"])
+        self.assertEqual(self.run_install(mode="check")["clients"], ["codex", "opencode"])
+        self.assertFalse((self.project / "CLAUDE.md").exists())
+        self.assertFalse((self.project / "GEMINI.md").exists())
+        paths = list((self.project / ".agents/skills").glob("*/SKILL.md"))
+        self.assertEqual(len(paths), 10)
+        for path in paths:
+            for link in re.findall(r"\]\((\.\./[^)]+)\)", path.read_text()):
+                target = (path.parent / link).resolve(strict=True)
+                self.assertTrue(target.is_relative_to(self.checkout))
+
+    def test_native_update_refreshes_both_clients(self):
+        self.run_install(clients=["codex", "claude"])
+        skill = Path("skills/contract-review/SKILL.md")
+        with (self.source / skill).open("a") as out:
+            out.write("\nNew instruction\n")
+        init.git(self.source, "-c", "user.name=Test", "-c", "user.email=t@example.org",
+                 "commit", "-am", "change")
+        updater.update(self.project, remote=str(self.source))
+        for folder in (".agents", ".claude"):
+            self.assertIn("New instruction", (self.project / folder / skill).read_text())
+        self.run_install(mode="check")
 
     def test_dry_run_and_initial_install(self):
         plan = self.run_install(mode="dry-run")
