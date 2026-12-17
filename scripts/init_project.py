@@ -82,7 +82,45 @@ def replace(path, data):
             temp.unlink(missing_ok=True)
 
 
-def install(project, source=ROOT, profiles=None, flags=None, mode="apply"):
+CLIENTS = {"codex": ".agents", "opencode": ".agents", "claude": ".claude", "gemini": ".agents"}
+CLIENT_CONFIG = ".engineering/clients.json"
+
+
+def client_settings(project):
+    path = safe(project, CLIENT_CONFIG)
+    if not path.exists():
+        return []
+    names = read(path)
+    if not isinstance(names, list) or not all(isinstance(n, str) and n in CLIENTS for n in names):
+        raise ValueError(f"Invalid {CLIENT_CONFIG}")
+    return names
+
+
+def native_files(project, source, clients):
+    """Render ordinary files so Git clones work without symlink privileges."""
+    files = {}
+    if not clients:
+        return files, []
+    names = []
+    folders = sorted({CLIENTS[c] for c in clients})
+    for item in read(source / "registry/skills.json"):
+        name = item["id"]
+        if not re.fullmatch("[a-z0-9-]+", name) or name in names:
+            raise ValueError(f"Invalid skill ID: {name}")
+        names.append(name)
+        body = safe(source, f"skills/{name}/SKILL.md").read_text(encoding="utf-8")
+        if not re.search(rf"^name: {re.escape(name)}$", body, re.M):
+            raise ValueError(f"Skill metadata mismatch: {name}")
+        body = body.replace("](../../", "](../../../.engineering/framework/")
+        for folder in folders:
+            path = safe(project, f"{folder}/skills/{name}/SKILL.md")
+            files[path] = body.encode()
+    if not names:
+        raise ValueError("Empty skill catalog")
+    return files, names
+
+
+def install(project, source=ROOT, profiles=None, flags=None, mode="apply", clients=None):
     project, source = project.resolve(), source.resolve()
     if not project.is_dir():
         raise ValueError("Target project directory must exist")
@@ -151,13 +189,36 @@ def install(project, source=ROOT, profiles=None, flags=None, mode="apply"):
         desired[policy_path] = json_bytes({"enabled": True})
     if override.exists():
         desired[override] = agent_file(existing(override), block)
+    selected = set(client_settings(project))
+    for client in clients or []:
+        if client == "all":
+            selected.update(CLIENTS)
+        elif client in CLIENTS:
+            selected.add(client)
+        else:
+            raise ValueError(f"Unknown client: {client}")
+    native, names = native_files(project, source, selected)
+    if selected:
+        desired[safe(project, CLIENT_CONFIG)] = json_bytes(sorted(selected))
+        for client, filename in (("claude", "CLAUDE.md"), ("gemini", "GEMINI.md")):
+            if client in selected:
+                path = safe(project, filename)
+                previous = existing(path) or b""
+                if not re.search(rb"(?m)^@(?:\./)?AGENTS\.md[ \t]*\r?$", previous):
+                    desired[path] = agent_file(previous, BEGIN + b"\n@AGENTS.md\n" + END)
+        for path, data in native.items():
+            current = existing(path)
+            if current is not None and current.replace(b"\r\n", b"\n") != data:
+                raise ValueError(f"Conflicting skill, local content preserved: {path}")
+            desired[path] = current if current is not None else data
     changes = {path: (existing(path), data) for path, data in desired.items()
                if existing(path) != data}
     missing = not checkout.exists()
     result = {"commit": commit, "version": version, "profiles": config["profiles"],
               "flags": config.get("flags", []), "clone_required": missing,
               "files_to_write": [str(p.relative_to(project)) for p in changes],
-              "mode": mode}
+              "mode": mode, "clients": sorted(selected), "skills": names,
+              "client_discovery": "NOT_RUN", "model_invocation": "NOT_RUN"}
     if mode == "check":
         if missing or changes:
             raise ValueError("Not ready: " + json.dumps(result, ensure_ascii=False))
@@ -169,6 +230,7 @@ def install(project, source=ROOT, profiles=None, flags=None, mode="apply"):
     base.mkdir(exist_ok=True)
     created = False
     written = []
+    directories = []
     try:
         if missing:
             with tempfile.TemporaryDirectory(prefix=".install-", dir=base) as temp:
@@ -181,6 +243,10 @@ def install(project, source=ROOT, profiles=None, flags=None, mode="apply"):
                 staging.rename(checkout)
                 created = True
         for path, (old, data) in changes.items():
+            for parent in reversed(path.parents):
+                if parent.is_relative_to(project) and not parent.exists():
+                    parent.mkdir()
+                    directories.append(parent)
             replace(path, data)
             written.append((path, old))
         install(project, checkout, mode="check")
@@ -190,6 +256,9 @@ def install(project, source=ROOT, profiles=None, flags=None, mode="apply"):
                 path.unlink()
             else:
                 replace(path, old)
+        for directory in reversed(directories):
+            if not any(directory.iterdir()):
+                directory.rmdir()
         if created:
             shutil.rmtree(checkout)
         if not base_existed and not any(base.iterdir()):
@@ -201,6 +270,8 @@ def install(project, source=ROOT, profiles=None, flags=None, mode="apply"):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--project", type=Path, default=Path.cwd())
+    p.add_argument("--client", choices=[*CLIENTS, "all"], action="append",
+                   help="Enable native project skills for one or more clients")
     p.add_argument("--profile", action="append")
     p.add_argument("--flag", action="append")
     mode = p.add_mutually_exclusive_group()
@@ -208,7 +279,7 @@ if __name__ == "__main__":
     mode.add_argument("--check", action="store_true")
     a = p.parse_args()
     try:
-        result = install(a.project, profiles=a.profile, flags=a.flag,
+        result = install(a.project, clients=a.client, profiles=a.profile, flags=a.flag,
                          mode="check" if a.check else "dry-run" if a.dry_run else "apply")
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (OSError, ValueError) as e:

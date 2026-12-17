@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-from init_project import BEGIN, END, URL, existing, git, install, json_bytes, replace, safe, sha
+from init_project import client_settings, native_files, BEGIN, END, URL, existing, git, install, json_bytes, replace, safe, sha
 from library import read
 
 POLICY = ".engineering/auto-update.json"
@@ -150,6 +150,15 @@ def update(project, mode="auto", remote=URL):
                     desired[path] = managed_block(existing(path), old_block, new_block)
             if mode == "enable":
                 desired[policy_path] = json_bytes({"enabled": True})
+            clients = client_settings(project)
+            if clients:
+                before_files, _ = native_files(project, checkout, clients)
+                after_files, _ = native_files(project, candidate, clients)
+                if before_files.keys() != after_files.keys():
+                    raise ValueError("Skill catalog changed; review native installation manually")
+                for path, data in after_files.items():
+                    if data != before_files[path]:
+                        desired[path] = data
             native_links(project, checkout, candidate)
             changes = {p: (existing(p), v) for p, v in desired.items() if existing(p) != v}
 
