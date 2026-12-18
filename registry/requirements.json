@@ -630,5 +630,24 @@
       "tests/skill-scenarios.json"
     ],
     "verification": "Сменить лимит S1 без изменения Quantity, проверить нулевой остаток, отказ и ошибочный ввод. Сравнить исправление причины и явно запрошенный обход. Проверить маршруты и установленный блок инструкций."
+  },
+  {
+    "id": "OWN-009-REUSE",
+    "section": 9,
+    "origin": "OWNER_REQUIREMENT",
+    "statement": "Стремиться к универсальности и обоснованному повторному использованию кода проекта, открытых библиотек, кода с открытых платформ, исследований и статей.",
+    "targets": [
+      "foundations/software-design.md",
+      "methodologies/M01.md",
+      "methodologies/M05.md",
+      "registry/playbooks.json",
+      "templates/agent-bootstrap.md",
+      "skills/engineering-orchestrator/SKILL.md",
+      "skills/quality-orchestrator/SKILL.md",
+      "skills/research-orchestrator/SKILL.md",
+      "tests/test_software_design.py",
+      "tests/skill-scenarios.json"
+    ],
+    "verification": "Сравнить два импортёра с разными правилами на одном парсере. Проверить выбор источника при неясной лицензии и переносимость заявленного ускорения на данных проекта."
   }
 ]
