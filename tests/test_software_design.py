@@ -21,3 +21,14 @@ class SoftwareDesignTests(unittest.TestCase):
         for book in ("business-idea", "competitors", "presentation"):
             plan = route(ROOT, book, ["standard-product"], [])
             self.assertNotIn("software-design.md", " ".join(plan["steps"]))
+
+    def test_reuse_before_implementation(self):
+        for book in ("architecture", "new-product", "feature", "modernize", "optimize", "bug"):
+            with self.subTest(book=book):
+                plan = route(ROOT, book, ["standard-product"], [])
+                steps = plan["steps"]
+                reuse = next((i for i, step in enumerate(steps) if "переиспольз" in step.lower()), None)
+                self.assertIsNotNone(reuse)
+                self.assertLess(reuse, len(steps) - 1)
+                skill = ROOT / "skills" / plan["skill"] / "SKILL.md"
+                self.assertIn("переиспольз", skill.read_text().lower())
